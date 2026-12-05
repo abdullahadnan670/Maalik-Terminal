@@ -118,6 +118,9 @@
     "offlineTitle": "You are offline",
     "offlineDescription": "Reconnect to the internet to continue.",
     "mapUnavailable": "Map is unavailable. Configure NEXT_PUBLIC_MAP_STYLE_URL.",
-    "mapLabel": "Interactive map"
+    "mapLabel": "Interactive map",
+    "sentryTestTitle": "Sentry test",
+    "sentryTestDescription": "This route sends a test error only outside production.",
+    "sentryTestAction": "Send test error"
   }
 }

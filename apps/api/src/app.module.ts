@@ -7,6 +7,7 @@ import { AppService } from './app.service';
 import { validateEnvironment } from './config/environment';
 import { HealthController } from './health/health.controller';
 import { PrismaModule } from './database/prisma.module';
+import { DiagnosticsController } from './observability/diagnostics.controller';
 
 @Module({
   imports: [
@@ -26,7 +27,7 @@ import { PrismaModule } from './database/prisma.module';
     }),
     PrismaModule,
   ],
-  controllers: [AppController, HealthController],
+  controllers: [AppController, HealthController, DiagnosticsController],
   providers: [
     AppService,
     {

@@ -6,12 +6,21 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { StructuredLogger } from './logging/structured.logger';
+import {
+  initSentry,
+  setupNestSentryErrorHandler,
+} from './observability/sentry';
 
 export async function createApplication() {
+  initSentry(
+    process.env.SENTRY_DSN,
+    process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV ?? 'development',
+  );
   const logger = new StructuredLogger();
   const app = await NestFactory.create(AppModule, { logger });
 
   app.use(helmet());
+  setupNestSentryErrorHandler(app);
 
   const config = app.get(ConfigService);
   const allowedOrigins = (config.get<string>('CORS_ORIGINS') ?? '')

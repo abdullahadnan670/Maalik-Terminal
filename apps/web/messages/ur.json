@@ -118,6 +118,9 @@
     "offlineTitle": "آپ آف لائن ہیں",
     "offlineDescription": "جاری رکھنے کے لیے انٹرنیٹ سے دوبارہ جڑیں۔",
     "mapUnavailable": "نقشہ دستیاب نہیں۔ NEXT_PUBLIC_MAP_STYLE_URL ترتیب دیں۔",
-    "mapLabel": "متعامل نقشہ"
+    "mapLabel": "متعامل نقشہ",
+    "sentryTestTitle": "Sentry ٹیسٹ",
+    "sentryTestDescription": "یہ صفحہ production کے علاوہ ٹیسٹ خرابی بھیجتا ہے۔",
+    "sentryTestAction": "ٹیسٹ خرابی بھیجیں"
   }
 }

@@ -121,6 +121,25 @@ This is browser-visible configuration. Never add a secret API key or service
 credential in `NEXT_PUBLIC_MAP_STYLE_URL`. The map is for development only
 until the provider decision is revisited for public/commercial use.
 
+## Error tracking
+
+Sentry is optional for local development. Create a Sentry account only if live
+test events are required, then add one DSN for the API and one for the web app:
+
+```text
+SENTRY_DSN=https://public@example.ingest.sentry.io/api-project
+SENTRY_ENVIRONMENT=development
+NEXT_PUBLIC_SENTRY_DSN=https://public@example.ingest.sentry.io/web-project
+NEXT_PUBLIC_SENTRY_ENVIRONMENT=development
+```
+
+PII scrubbing is enabled for authorization, cookies, passwords, secrets, tokens,
+Firebase fields, CNIC values, phone numbers, and email fields. The test routes
+are disabled in production:
+
+- API: `GET /diagnostics/sentry-test`
+- Web: `/sentry-test`
+
 ## API skeleton
 
 Start the API after the local infrastructure services are healthy:
