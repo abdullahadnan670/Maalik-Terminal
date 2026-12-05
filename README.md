@@ -80,3 +80,16 @@ pnpm typecheck
 pnpm test
 pnpm build
 ```
+
+## API skeleton
+
+Start the API after the local infrastructure services are healthy:
+
+```bash
+pnpm --filter api start:dev
+```
+
+The API defaults to <http://localhost:3001>.
+
+- Health: <http://localhost:3001/health>
+- Swagger: <http://localhost:3001/docs>
