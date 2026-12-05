@@ -1,0 +1,110 @@
+{
+  "brand": "[YourBrand]",
+  "nav": {
+    "buy": "Buy",
+    "rent": "Rent",
+    "services": "Services",
+    "agents": "Agents",
+    "postListing": "Post a listing",
+    "signIn": "Sign in",
+    "menu": "Open navigation menu"
+  },
+  "language": { "english": "English", "urdu": "اردو" },
+  "hero": {
+    "eyebrow": "Islamabad & Rawalpindi",
+    "title": "Find your home. Get it move-in ready.",
+    "subtitle": "Verified listings, clear prices, and trusted shifting, renovation, design and repair services, all in one place.",
+    "popular": "Popular:",
+    "buy": "Buy",
+    "rent": "Rent",
+    "services": "Services"
+  },
+  "search": {
+    "location": "Location",
+    "locationPlaceholder": "Sector or society, e.g. F-11, DHA Phase 2",
+    "type": "Type",
+    "anyType": "Any type",
+    "house": "House",
+    "flat": "Flat",
+    "plot": "Plot",
+    "commercial": "Commercial",
+    "budget": "Budget",
+    "anyBudget": "Any budget",
+    "under50": "Under PKR 50 lakh",
+    "50to100": "PKR 50 lakh - 1 crore",
+    "above100": "Above PKR 1 crore",
+    "serviceCategory": "Service category",
+    "sector": "Sector",
+    "search": "Search"
+  },
+  "services": {
+    "title": "Settling in? We handle the rest.",
+    "subtitle": "Book verified professionals without leaving the app.",
+    "shiftingTitle": "Home shifting",
+    "shiftingDescription": "Compare quotes from verified movers for your date and route.",
+    "shiftingLink": "Get quotes",
+    "renovationTitle": "Renovation",
+    "renovationDescription": "Describe the job, add photos, and receive itemised quotes.",
+    "renovationLink": "Start a project",
+    "interiorTitle": "Interior design",
+    "interiorDescription": "Browse designer portfolios and book a consultation.",
+    "interiorLink": "Find a designer",
+    "repairTitle": "Electrician & plumber",
+    "repairDescription": "Fix it fast with a verified, rated professional near you.",
+    "repairLink": "Book a repair"
+  },
+  "listings": {
+    "title": "Featured verified listings",
+    "seeAll": "See all listings",
+    "verified": "Verified",
+    "save": "Save listing",
+    "unsave": "Remove saved listing",
+    "message": "Message",
+    "call": "Call",
+    "hideContact": "Hide contact",
+    "loading": "Loading listings",
+    "empty": "No featured verified listings are available yet.",
+    "error": "Listings could not be loaded.",
+    "coverPlaceholder": "Listing photo",
+    "beds": "beds",
+    "baths": "baths"
+  },
+  "steps": {
+    "eyebrow": "Three steps. Three minutes.",
+    "title": "Everything should be this easy.",
+    "searchTitle": "Search",
+    "searchDescription": "Filter by sector, price and size, or explore on the map.",
+    "compareTitle": "Compare",
+    "compareDescription": "Message agents, or post a service request and compare quotes.",
+    "moveTitle": "Move in",
+    "moveDescription": "Book shifting, repairs and design for your new place."
+  },
+  "trust": {
+    "title": "Built on trust, because this is your biggest decision.",
+    "agentsTitle": "Verified agents and providers",
+    "agentsDescription": "CNIC and document checks before the Verified badge appears.",
+    "reviewsTitle": "Reviews from real bookings",
+    "reviewsDescription": "Only people who booked a provider can rate them.",
+    "fakeTitle": "Fake listing protection",
+    "fakeDescription": "Duplicate and suspicious listings are flagged for review."
+  },
+  "join": {
+    "agentTitle": "Agent or agency?",
+    "agentDescription": "List properties, get verified, and receive leads in one inbox.",
+    "agentLink": "Post a listing",
+    "providerTitle": "Plumber, mover or designer?",
+    "providerDescription": "Get service requests from homeowners near you and grow your ratings.",
+    "providerLink": "Join as a provider"
+  },
+  "footer": {
+    "location": "Islamabad, Pakistan",
+    "about": "About",
+    "contact": "Contact",
+    "terms": "Terms",
+    "privacy": "Privacy"
+  },
+  "metadata": {
+    "organization": "[YourBrand]",
+    "description": "Find properties and trusted home services in Islamabad and Rawalpindi."
+  }
+}

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home screen reference (static HTML, not production code)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2457D6}a:hover{color:#173A9E}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #FFFFFF; min-height: 2600px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px clamp(16px, 4vw, 48px); border-bottom: 1px solid #E4E7EC">
+<div style="font-weight: 700; font-size: 22px; letter-spacing: -0.02em">[YourBrand]</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 500">
+<a href="#" style="color: #0F172A; text-decoration: none; padding: 10px 4px">Buy</a>
+<a href="#" style="color: #0F172A; text-decoration: none; padding: 10px 4px">Rent</a>
+<a href="#" style="color: #0F172A; text-decoration: none; padding: 10px 4px">Services</a>
+<a href="#" style="color: #0F172A; text-decoration: none; padding: 10px 4px">Agents</a>
+<a href="#" style="color: #0F172A; text-decoration: none; padding: 10px 4px">Post a listing</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="#" lang="ur" dir="rtl" style="color: #0F172A; text-decoration: none; font-size: 16px; padding: 10px 8px">اردو</a>
+<a href="#" style="background: #0F172A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 999px; min-height: 20px">Sign in</a>
+</div>
+</header>
+
+<section style="background: linear-gradient(135deg, #E3EDFF 0%, #FFF1E6 100%); padding: clamp(40px, 7vw, 80px) clamp(16px, 4vw, 48px) clamp(48px, 7vw, 88px)">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 14px; font-weight: 600; color: #2457D6">Islamabad &amp; Rawalpindi</div>
+<h1 style="margin: 0; font-size: clamp(34px, 5.2vw, 58px); line-height: 1.08; letter-spacing: -0.03em; max-width: 760px">Find your home. Get it move-in ready.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #344054; max-width: 620px">Verified listings, clear prices, and trusted shifting, renovation, design and repair services, all in one place.</p>
+
+<div style="background: #FFFFFF; border-radius: 24px; padding: 16px; margin-top: 12px; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button style="font: inherit; font-size: 15px; font-weight: 600; background: #0F172A; color: #FFFFFF; border: 0; border-radius: 999px; padding: 0 22px; min-height: 44px">Buy</button>
+<button style="font: inherit; font-size: 15px; font-weight: 600; background: #F2F4F7; color: #0F172A; border: 0; border-radius: 999px; padding: 0 22px; min-height: 44px">Rent</button>
+<button style="font: inherit; font-size: 15px; font-weight: 600; background: #F2F4F7; color: #0F172A; border: 0; border-radius: 999px; padding: 0 22px; min-height: 44px">Services</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #344054; grid-column: span 2">Location
+<input type="text" placeholder="Sector or society, e.g. F-11, DHA Phase 2" style="font: inherit; font-size: 16px; color: #0F172A; border: 1px solid #D0D5DD; border-radius: 12px; padding: 0 14px; min-height: 48px; box-sizing: border-box; width: 100%">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #344054">Type
+<select style="font: inherit; font-size: 16px; color: #0F172A; border: 1px solid #D0D5DD; border-radius: 12px; padding: 0 12px; min-height: 48px; background: #FFFFFF"><option>Any type</option><option>House</option><option>Flat</option><option>Plot</option><option>Commercial</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #344054">Budget
+<select style="font: inherit; font-size: 16px; color: #0F172A; border: 1px solid #D0D5DD; border-radius: 12px; padding: 0 12px; min-height: 48px; background: #FFFFFF"><option>Any budget</option><option>[Range 1]</option><option>[Range 2]</option></select>
+</label>
+<button style="font: inherit; font-size: 16px; font-weight: 600; background: #2457D6; color: #FFFFFF; border: 0; border-radius: 12px; min-height: 48px; padding: 0 28px">Search</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: #475467">
+<span>Popular:</span>
+<a href="#" style="background: #E8EEFC; color: #173A9E; text-decoration: none; font-weight: 500; padding: 10px 14px; border-radius: 999px">F-6</a>
+<a href="#" style="background: #E8EEFC; color: #173A9E; text-decoration: none; font-weight: 500; padding: 10px 14px; border-radius: 999px">G-13</a>
+<a href="#" style="background: #E8EEFC; color: #173A9E; text-decoration: none; font-weight: 500; padding: 10px 14px; border-radius: 999px">E-11</a>
+<a href="#" style="background: #E8EEFC; color: #173A9E; text-decoration: none; font-weight: 500; padding: 10px 14px; border-radius: 999px">DHA</a>
+<a href="#" style="background: #E8EEFC; color: #173A9E; text-decoration: none; font-weight: 500; padding: 10px 14px; border-radius: 999px">Bahria Town</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px) 24px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em">Settling in? We handle the rest.</h2>
+<p style="margin: 0; font-size: 17px; color: #475467">Book verified professionals without leaving the app.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+
+<div style="border: 1px solid #E4E7EC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #E8EEFC; color: #2457D6; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+<h3 style="margin: 0; font-size: 19px">Home shifting</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475467">Compare quotes from verified movers for your date and route.</p>
+<a href="#" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">Get quotes →</a>
+</div>
+
+<div style="border: 1px solid #E4E7EC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #FDE9DC; color: #B2430F; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="6" rx="1"/><path d="M17 6h3v5H11v4"/><rect x="9" y="15" width="4" height="6" rx="1"/></svg></div>
+<h3 style="margin: 0; font-size: 19px">Renovation</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475467">Describe the job, add photos, and receive itemised quotes.</p>
+<a href="#" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">Start a project →</a>
+</div>
+
+<div style="border: 1px solid #E4E7EC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #E8EEFC; color: #2457D6; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 013-3h10a3 3 0 013 3v3"/><path d="M2 13a2 2 0 014 0v2h12v-2a2 2 0 014 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg></div>
+<h3 style="margin: 0; font-size: 19px">Interior design</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475467">Browse designer portfolios and book a consultation.</p>
+<a href="#" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">Find a designer →</a>
+</div>
+
+<div style="border: 1px solid #E4E7EC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #FDE9DC; color: #B2430F; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+<h3 style="margin: 0; font-size: 19px">Electrician &amp; plumber</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475467">Fix it fast with a verified, rated professional near you.</p>
+<a href="#" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">Book a repair →</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 48px)">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em">Featured verified listings</h2>
+<a href="#" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">See all listings →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+
+<div style="border: 1px solid #E4E7EC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 190px; background: #E4E7EC; color: #475467; display: flex; align-items: center; justify-content: center; font-size: 14px">[Listing photo]
+<span style="position: absolute; top: 12px; left: 12px; background: #ECFDF3; color: #067647; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Verified</span>
+<button aria-label="Save listing" style="position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg></button>
+</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 20px; font-weight: 700">PKR [PRICE]</div>
+<div style="font-size: 15px; font-weight: 500">[House title]</div>
+<div style="font-size: 14px; color: #475467">[Sector], Islamabad</div>
+<div style="font-size: 14px; color: #475467">[x] marla · [x] beds · [x] baths</div>
+<div style="display: flex; gap: 8px; margin-top: 10px">
+<button style="flex: 1; font: inherit; font-size: 15px; font-weight: 600; background: #2457D6; color: #FFFFFF; border: 0; border-radius: 12px; min-height: 44px">Message</button>
+<button style="flex: 1; font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #0F172A; border: 1px solid #D0D5DD; border-radius: 12px; min-height: 44px">Call</button>
+</div>
+</div>
+</div>
+
+<div style="border: 1px solid #E4E7EC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 190px; background: #E4E7EC; color: #475467; display: flex; align-items: center; justify-content: center; font-size: 14px">[Listing photo]
+<span style="position: absolute; top: 12px; left: 12px; background: #ECFDF3; color: #067647; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Verified</span>
+<button aria-label="Save listing" style="position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg></button>
+</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 20px; font-weight: 700">PKR [PRICE] / month</div>
+<div style="font-size: 15px; font-weight: 500">[Flat title]</div>
+<div style="font-size: 14px; color: #475467">[Sector], Islamabad</div>
+<div style="font-size: 14px; color: #475467">[x] sq ft · [x] beds · [x] baths</div>
+<div style="display: flex; gap: 8px; margin-top: 10px">
+<button style="flex: 1; font: inherit; font-size: 15px; font-weight: 600; background: #2457D6; color: #FFFFFF; border: 0; border-radius: 12px; min-height: 44px">Message</button>
+<button style="flex: 1; font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #0F172A; border: 1px solid #D0D5DD; border-radius: 12px; min-height: 44px">Call</button>
+</div>
+</div>
+</div>
+
+<div style="border: 1px solid #E4E7EC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 190px; background: #E4E7EC; color: #475467; display: flex; align-items: center; justify-content: center; font-size: 14px">[Listing photo]
+<span style="position: absolute; top: 12px; left: 12px; background: #ECFDF3; color: #067647; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px">Verified</span>
+<button aria-label="Save listing" style="position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg></button>
+</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 20px; font-weight: 700">PKR [PRICE]</div>
+<div style="font-size: 15px; font-weight: 500">[Plot title]</div>
+<div style="font-size: 14px; color: #475467">[Society], Islamabad</div>
+<div style="font-size: 14px; color: #475467">[x] kanal · [Plot no.]</div>
+<div style="display: flex; gap: 8px; margin-top: 10px">
+<button style="flex: 1; font: inherit; font-size: 15px; font-weight: 600; background: #2457D6; color: #FFFFFF; border: 0; border-radius: 12px; min-height: 44px">Message</button>
+<button style="flex: 1; font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #0F172A; border: 1px solid #D0D5DD; border-radius: 12px; min-height: 44px">Call</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="background: #F5F7FB; padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600; color: #2457D6">Three steps. Three minutes.</div>
+<h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em">Everything should be this easy.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="width: 44px; height: 44px; border-radius: 999px; background: #2457D6; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">1</div><h3 style="margin: 0; font-size: 19px">Search</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475467">Filter by sector, price and size, or explore on the map.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="width: 44px; height: 44px; border-radius: 999px; background: #2457D6; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">2</div><h3 style="margin: 0; font-size: 19px">Compare</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475467">Message agents, or post a service request and compare quotes.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="width: 44px; height: 44px; border-radius: 999px; background: #2457D6; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">3</div><h3 style="margin: 0; font-size: 19px">Move in</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475467">Book shifting, repairs and design for your new place.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em; max-width: 640px">Built on trust, because this is your biggest decision.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #ECFDF3; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; color: #054F31">Verified agents and providers</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #054F31">CNIC and document checks before the Verified badge appears.</p></div>
+<div style="background: #E8EEFC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; color: #122B73">Reviews from real bookings</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #122B73">Only people who booked a provider can rate them.</p></div>
+<div style="background: #FDE9DC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; color: #7A2E09">Fake listing protection</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #7A2E09">Duplicate and suspicious listings are flagged for review.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 clamp(16px, 4vw, 48px) clamp(40px, 6vw, 72px)">
+<div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="background: #0F172A; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<h3 style="margin: 0; font-size: 24px">Agent or agency?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #D0D5DD">List properties, get verified, and receive leads in one inbox.</p>
+<a href="#" style="margin-top: 8px; background: #FFFFFF; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 999px">Post a listing</a>
+</div>
+<div style="background: #2457D6; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<h3 style="margin: 0; font-size: 24px">Plumber, mover or designer?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #FFFFFF">Get service requests from homeowners near you and grow your ratings.</p>
+<a href="#" style="margin-top: 8px; background: #FFFFFF; color: #173A9E; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 999px">Join as a provider</a>
+</div>
+</div>
+</section>
+
+<footer style="margin-top: auto; border-top: 1px solid #E4E7EC; padding: 28px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: #475467">
+<div style="font-weight: 700; color: #0F172A">[YourBrand] · Islamabad, Pakistan</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px">
+<a href="#" style="color: #475467; padding: 10px 0">About</a>
+<a href="#" style="color: #475467; padding: 10px 0">Contact</a>
+<a href="#" style="color: #475467; padding: 10px 0">Terms</a>
+<a href="#" style="color: #475467; padding: 10px 0">Privacy</a>
+<a href="#" lang="ur" dir="rtl" style="color: #475467; padding: 10px 0">اردو</a>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
