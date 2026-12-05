@@ -2,6 +2,8 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 
+jest.setTimeout(30000);
+
 describe('P0-03 API (e2e)', () => {
   let app: INestApplication;
 

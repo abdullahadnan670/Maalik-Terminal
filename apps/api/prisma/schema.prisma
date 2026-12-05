@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  visitor
+  user
+  agent
+  provider
+  moderator
+  admin
+}
+
+enum UserLanguage {
+  en
+  ur
+}
+
+enum UserStatus {
+  active
+  suspended
+}
+
+model User {
+  id          String       @id @default(uuid()) @db.Uuid
+  firebaseUid String       @unique
+  phone       String?
+  email       String?
+  name        String?
+  avatarUrl   String?
+  roles       UserRole[]
+  language    UserLanguage @default(en)
+  status      UserStatus   @default(active)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime?
+
+  @@index([status])
+  @@index([deletedAt])
+}

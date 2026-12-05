@@ -93,3 +93,27 @@ The API defaults to <http://localhost:3001>.
 
 - Health: <http://localhost:3001/health>
 - Swagger: <http://localhost:3001/docs>
+
+## Database setup
+
+After copying `.env.example` to `.env`, generate Prisma's client and apply migrations:
+
+```bash
+pnpm --filter api prisma:generate
+pnpm --filter api prisma:deploy
+pnpm --filter api prisma:seed
+```
+
+Or run the complete database setup:
+
+```bash
+pnpm --filter api db:setup
+```
+
+Verify PostGIS and the seed data:
+
+```bash
+pnpm --filter api db:verify
+```
+
+The first migration enables the PostGIS extension and creates the initial `User` table.
