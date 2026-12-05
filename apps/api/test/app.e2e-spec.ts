@@ -28,12 +28,11 @@ describe('P0-03 API (e2e)', () => {
   });
 
   it('serves health and Swagger endpoints', async () => {
-    await request(app.getHttpServer())
+    const healthResponse = await request(app.getHttpServer())
       .get('/health')
-      .expect(200)
-      .expect(({ body }) => {
-        expect(body.status).toBe('ok');
-      });
+      .expect(200);
+    const body = healthResponse.body as { status: string };
+    expect(body.status).toBe('ok');
 
     await request(app.getHttpServer()).get('/docs').expect(200);
   });
@@ -66,7 +65,8 @@ describe('P0-03 API (e2e)', () => {
 
     for (let requestNumber = 0; requestNumber < 110; requestNumber += 1) {
       const response = await request(app.getHttpServer()).get('/health');
-      if (response.status === 429) {
+      const responseStatus = (response as { status: number }).status;
+      if (responseStatus === 429) {
         rateLimited = true;
         break;
       }

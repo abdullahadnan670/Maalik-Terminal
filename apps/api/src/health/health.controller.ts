@@ -12,7 +12,10 @@ export class HealthController {
     description: 'API health status',
   })
   async getHealth() {
-    await this.prisma.$queryRaw`SELECT 1`;
+    const executeRaw = this.prisma.$executeRawUnsafe.bind(this.prisma) as (
+      query: string,
+    ) => Promise<number>;
+    await executeRaw('SELECT 1');
     return {
       status: 'ok',
       database: 'ok',
