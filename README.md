@@ -1,1 +1,82 @@
-# Maalik-Terminal
+# Maalik Terminal
+
+Property and home-services platform for Islamabad and Rawalpindi.
+
+## Prerequisites
+
+- Node.js 24+
+- pnpm 9+
+- Docker Desktop or Docker Engine with the Docker Compose v2 plugin
+
+Verify Docker:
+
+```bash
+docker --version
+docker compose version
+```
+
+## Local environment
+
+1. Copy the environment template:
+
+   ```bash
+   Copy-Item .env.example .env
+   ```
+
+   PowerShell is shown above. On macOS/Linux, use `cp .env.example .env`.
+
+2. Start PostgreSQL/PostGIS, Redis, MinIO, and Mailpit:
+
+   ```bash
+   docker compose up -d
+   ```
+
+3. Check that every service is healthy:
+
+   ```bash
+   docker compose ps
+   ```
+
+Wait until each service reports `healthy` before starting application services.
+
+## Local service endpoints
+
+| Service            | Endpoint              |
+| ------------------ | --------------------- |
+| PostgreSQL/PostGIS | `localhost:5433`      |
+| Redis              | `localhost:6379`      |
+| MinIO API          | http://localhost:9000 |
+| MinIO Console      | http://localhost:9001 |
+| Mailpit SMTP       | `localhost:1025`      |
+| Mailpit web UI     | http://localhost:8025 |
+
+## Useful commands
+
+```bash
+# Follow logs
+docker compose logs -f
+
+# Stop containers without deleting data
+docker compose stop
+
+# Start stopped containers
+docker compose start
+
+# Stop and remove containers/network
+docker compose down
+
+# Stop containers and delete all local service data
+docker compose down -v
+
+# Recreate containers after configuration changes
+docker compose up -d --force-recreate
+```
+
+## Monorepo validation
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
