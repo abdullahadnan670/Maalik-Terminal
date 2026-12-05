@@ -95,19 +95,20 @@ export default function Home() {
   const trust = useTranslations("trust");
   const join = useTranslations("join");
   const metadata = useTranslations("metadata");
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", name: metadata("organization"), url: "https://example.com" },
+      { "@type": "Organization", name: metadata("organization"), url: siteUrl },
       {
         "@type": "WebSite",
         name: metadata("organization"),
         description: metadata("description"),
-        url: "https://example.com",
+        url: siteUrl,
         potentialAction: {
           "@type": "SearchAction",
-          target: "https://example.com/search?sector={search_term_string}",
+          target: `${siteUrl}/search?sector={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },

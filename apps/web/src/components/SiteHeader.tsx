@@ -49,6 +49,15 @@ export function SiteHeader() {
           <a className="rounded-lg px-1 py-2.5 text-ink hover:text-brand" href="/post-listing">
             {t("postListing")}
           </a>
+          <div className="mt-2 flex items-center gap-2 md:hidden">
+            <LanguageSwitch compact />
+            <a
+              className="min-h-11 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white"
+              href="/sign-in"
+            >
+              {t("signIn")}
+            </a>
+          </div>
         </nav>
         <div className="hidden items-center gap-2 md:flex">
           <LanguageSwitch compact />

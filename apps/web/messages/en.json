@@ -121,6 +121,9 @@
     "mapLabel": "Interactive map",
     "sentryTestTitle": "Sentry test",
     "sentryTestDescription": "This route sends a test error only outside production.",
-    "sentryTestAction": "Send test error"
+    "sentryTestAction": "Send test error",
+    "searchFallbackTitle": "Search",
+    "searchFallbackDescription": "Search results will be available in the search phase.",
+    "searchFilters": "Selected filters"
   }
 }

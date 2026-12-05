@@ -2,6 +2,7 @@
 
 import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 export default function GlobalError({
   error,
@@ -10,6 +11,8 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("base");
+
   useEffect(() => {
     Sentry.captureException(error);
   }, [error]);
@@ -19,13 +22,14 @@ export default function GlobalError({
       <body>
         <main className="flex min-h-screen items-center justify-center p-6">
           <div className="flex flex-col items-center gap-4 text-center">
-            <h1 className="text-2xl font-bold">Something went wrong</h1>
+            <h1 className="text-2xl font-bold">{t("errorTitle")}</h1>
+            <p className="text-muted">{t("errorDescription")}</p>
             <button
               type="button"
               onClick={reset}
               className="min-h-11 rounded-xl bg-brand px-6 text-white"
             >
-              Try again
+              {t("retry")}
             </button>
           </div>
         </main>

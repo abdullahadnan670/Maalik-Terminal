@@ -6,6 +6,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   title: "[YourBrand] - Property and home services in Islamabad",
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     title: "[YourBrand]",
     description: "Find your home and get it move-in ready.",
     type: "website",
+    url: siteUrl,
   },
 };
 
@@ -33,7 +35,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const messages = (await import(`../../messages/${locale}.json`)).default;
 
   return (
-    <html lang={locale} dir={locale === "ur" ? "rtl" : "ltr"} className="h-full">
+    <html
+      lang={locale}
+      dir={locale === "ur" ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
+      className="h-full"
+    >
       <body className={`${inter.variable} min-h-full bg-white font-sans text-ink antialiased`}>
         <LocaleProvider locale={locale} messages={messages}>
           {children}

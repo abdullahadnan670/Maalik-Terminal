@@ -8,6 +8,7 @@ test("search from the home page", async ({ page }) => {
   await page.getByRole("combobox", { name: "Type" }).selectOption("house");
   await page.getByRole("button", { name: "Search" }).click();
   await expect(page).toHaveURL(/\/search\?.*purpose=sale.*sector=F-11.*type=house/);
+  await expect(page.getByRole("heading", { name: "Search" })).toBeVisible();
 });
 
 test("switches the page to Urdu and RTL", async ({ page }) => {
@@ -25,4 +26,16 @@ test("exposes the PWA manifest", async ({ page, request }) => {
     "href",
     "/manifest.webmanifest",
   );
+});
+
+test("fits the 390px phone viewport without horizontal scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const viewportMetrics = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+
+  expect(viewportMetrics.scrollWidth).toBeLessThanOrEqual(viewportMetrics.clientWidth);
 });

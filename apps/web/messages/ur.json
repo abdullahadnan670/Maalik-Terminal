@@ -121,6 +121,9 @@
     "mapLabel": "متعامل نقشہ",
     "sentryTestTitle": "Sentry ٹیسٹ",
     "sentryTestDescription": "یہ صفحہ production کے علاوہ ٹیسٹ خرابی بھیجتا ہے۔",
-    "sentryTestAction": "ٹیسٹ خرابی بھیجیں"
+    "sentryTestAction": "ٹیسٹ خرابی بھیجیں",
+    "searchFallbackTitle": "تلاش",
+    "searchFallbackDescription": "تلاش کے نتائج تلاش کے مرحلے میں دستیاب ہوں گے۔",
+    "searchFilters": "منتخب فلٹرز"
   }
 }
