@@ -98,6 +98,16 @@ pnpm --filter web test
 pnpm --filter web test:e2e
 ```
 
+## Continuous integration
+
+GitHub Actions runs lint, typecheck, tests, builds, dependency audit, and
+Gitleaks secret scanning on pushes and pull requests.
+
+Dependabot runs weekly updates for npm dependencies and GitHub Actions.
+
+The repository is private, so CodeQL is intentionally not enabled; GitHub offers
+that separately for public repositories or paid plans.
+
 ## MapTiler development setup
 
 Create a MapTiler account and API key for local development. Restrict the key to

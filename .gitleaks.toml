@@ -1,0 +1,4 @@
+title = "Maalik Terminal gitleaks config"
+
+[extend]
+useDefault = true
