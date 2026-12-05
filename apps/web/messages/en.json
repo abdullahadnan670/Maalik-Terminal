@@ -116,6 +116,8 @@
     "notFoundDescription": "The page you requested does not exist.",
     "goHome": "Go to home",
     "offlineTitle": "You are offline",
-    "offlineDescription": "Reconnect to the internet to continue."
+    "offlineDescription": "Reconnect to the internet to continue.",
+    "mapUnavailable": "Map is unavailable. Configure NEXT_PUBLIC_MAP_STYLE_URL.",
+    "mapLabel": "Interactive map"
   }
 }

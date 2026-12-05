@@ -116,6 +116,8 @@
     "notFoundDescription": "جو صفحہ آپ نے طلب کیا وہ موجود نہیں ہے۔",
     "goHome": "ہوم پر جائیں",
     "offlineTitle": "آپ آف لائن ہیں",
-    "offlineDescription": "جاری رکھنے کے لیے انٹرنیٹ سے دوبارہ جڑیں۔"
+    "offlineDescription": "جاری رکھنے کے لیے انٹرنیٹ سے دوبارہ جڑیں۔",
+    "mapUnavailable": "نقشہ دستیاب نہیں۔ NEXT_PUBLIC_MAP_STYLE_URL ترتیب دیں۔",
+    "mapLabel": "متعامل نقشہ"
   }
 }

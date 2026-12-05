@@ -98,6 +98,19 @@ pnpm --filter web test
 pnpm --filter web test:e2e
 ```
 
+## MapTiler development setup
+
+Create a MapTiler account and API key for local development. Restrict the key to
+`http://localhost:3000` and set:
+
+```text
+NEXT_PUBLIC_MAP_STYLE_URL=https://api.maptiler.com/maps/streets-v2/style.json?key=YOUR_RESTRICTED_KEY
+```
+
+This is browser-visible configuration. Never add a secret API key or service
+credential in `NEXT_PUBLIC_MAP_STYLE_URL`. The map is for development only
+until the provider decision is revisited for public/commercial use.
+
 ## API skeleton
 
 Start the API after the local infrastructure services are healthy:

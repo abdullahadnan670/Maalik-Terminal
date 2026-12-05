@@ -1,6 +1,17 @@
-# EXECUTION PLAN: Property + Home Services Platform (Islamabad Launch)
+# EXECUTION PLAN v2 (FREE-FIRST): Property + Home Services Platform (Islamabad Launch)
 
 > **For Copilot:** This file is the source of truth. Work on ONE task ID at a time (e.g. "Implement P1-03"). Follow `.github/copilot-instructions.md`. After each task, run lint and tests, then summarize. If a task needs a human action (keys, accounts, legal), stop and list what is needed.
+>
+> **Free-first rule:** Every tool, service and library used for development must have a $0 option. Never add a paid service, a service that needs a credit card, or a dependency with a non-free licence without asking first. Anything that will cost money is listed in Section 8 and is deferred.
+
+## Status (update after each task)
+
+| Task                    | Status                                                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| P0-01 Monorepo          | Partly done (pnpm workspaces + root scripts exist; Turborepo, shared configs, Husky, lint-staged, commitlint missing) |
+| P0-02 Local environment | Done (Postgres/PostGIS on port 5433, Redis, MinIO, Mailpit)                                                           |
+| P0-03 to P0-08          | Not started                                                                                                           |
+| P0-09 Home screen       | Done (English/Urdu, RTL, tests passing)                                                                               |
 
 ---
 
@@ -13,63 +24,73 @@ A web + mobile platform like zameen.com, but better: verified listings, smarter 
 **Languages:** English and Urdu (RTL). **Currency:** PKR. **Timezone:** Asia/Karachi.
 
 ### Differentiators (build these, they are the reason to exist)
+
 1. **Verified listings and verified agents/providers** (CNIC + document review, "Verified" badge, duplicate/fake detection)
 2. **Better search:** map search, saved searches with alerts, filters by sector/society (F-6, G-13, DHA, Bahria Town, etc.)
 3. **Transparent pricing:** price per marla/sq ft, area price history (from Phase 4)
 4. **Services tied to the property journey:** "Moving into this home? Get shifting quotes / book an electrician" from any listing
-5. **Provider trust system:** verified profiles, ratings, portfolios, fixed or quoted pricing, in-app chat
+5. **Provider trust system:** verified profiles, ratings, portfolios, quotes, in-app chat
 6. **Fast, light UX:** works on weak mobile connections, minimal forms, image optimization
 
 ### Out of scope for v1 (do NOT build)
-Property valuation AI, mortgage/loan integration, e-signing of sale deeds, video tours/3D, multi-city support, provider payroll, native mobile apps (web is a responsive PWA first; mobile comes in Phase 5).
+
+Property valuation AI, mortgage/loan integration, e-signing of sale deeds, video tours/3D, multi-city support, provider payroll, native mobile apps (web is a responsive PWA first; native apps are optional in Phase 5), online payments (Phase 4, needs a registered business).
 
 ---
 
 ## 2. User roles
 
-| Role | Can do |
-|---|---|
-| `visitor` | Browse and search listings, view public provider profiles |
-| `user` (buyer/tenant/homeowner) | Favorites, saved searches, contact agents, request services, review providers |
-| `agent` | Create/manage own listings, receive leads, chat. Needs verification to show the badge |
-| `provider` | Service provider (plumber, electrician, mover, renovator, designer). Profile, portfolio, receive requests, send quotes |
-| `moderator` | Review verification docs, listings, reports |
-| `admin` | Everything above + manage users, categories, feature flags, view audit logs |
+| Role                            | Can do                                                                                                                 |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `visitor`                       | Browse and search listings, view public provider profiles                                                              |
+| `user` (buyer/tenant/homeowner) | Favorites, saved searches, contact agents, request services, review providers                                          |
+| `agent`                         | Create/manage own listings, receive leads, chat. Needs verification to show the badge                                  |
+| `provider`                      | Service provider (plumber, electrician, mover, renovator, designer). Profile, portfolio, receive requests, send quotes |
+| `moderator`                     | Review verification docs, listings, reports                                                                            |
+| `admin`                         | Everything above + manage users, categories, feature flags, view audit logs                                            |
 
-A user can be both `user` and `agent`/`provider` (roles are additive). Authorization is enforced server-side per request (ownership + role).
+Roles are additive. Authorization is enforced server-side per request (ownership + role).
 
 ---
 
-## 3. Tech stack (decided; do not change without asking)
+## 3. Tech stack (all free for development)
 
-| Layer | Choice |
-|---|---|
-| Monorepo | pnpm workspaces + Turborepo |
-| API | NestJS + TypeScript, REST + OpenAPI (Swagger) |
-| Web | Next.js (App Router), TypeScript, Tailwind, next-intl (en/ur), PWA |
-| Mobile (Phase 5) | Expo React Native, reusing `packages/shared` |
-| DB | PostgreSQL 16 + PostGIS, Prisma ORM |
-| Search | Postgres full-text + PostGIS for MVP; migrate to Meilisearch when listings > ~20k or search is slow |
-| Auth | Firebase Authentication (phone OTP + email/Google); API verifies ID tokens |
-| Storage | S3-compatible bucket (public bucket for listing images via CDN; private bucket for verification documents) |
-| Cache/queues | Redis + BullMQ (emails, SMS, image processing, alerts) |
-| Maps | Mapbox or Google Maps (decide in P0-06) |
-| Notifications | Push (FCM), SMS (local gateway), email (Resend/SES) |
-| Payments | Phase 4: JazzCash / Easypaisa / card gateway via hosted checkout |
-| Infra | Docker, docker-compose for local; GitHub Actions CI; deploy to a single cloud region near Pakistan (e.g. AWS Mumbai or Bahrain) |
-| Monitoring | Sentry (errors), Better Stack or Grafana (logs/uptime) |
+| Layer                      | Choice                                                                                                                                                     | Cost note                                                                                                                |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Monorepo                   | pnpm workspaces + Turborepo                                                                                                                                | Free, open source                                                                                                        |
+| API                        | NestJS + TypeScript, REST + OpenAPI                                                                                                                        | Free                                                                                                                     |
+| Web                        | Next.js (App Router), Tailwind, next-intl (en/ur), PWA                                                                                                     | Free                                                                                                                     |
+| Mobile (optional, Phase 5) | PWA first. Expo only if a store app is really needed                                                                                                       | PWA is free; store accounts cost money (Section 8)                                                                       |
+| Database                   | PostgreSQL 16 + PostGIS via Prisma. **Local: Docker**                                                                                                      | Free locally. Hosted free tiers exist (Neon, Supabase); verify PostGIS support and limits before relying on them         |
+| Search                     | Postgres full-text + PostGIS. Meilisearch later only if needed                                                                                             | Free, self-hosted                                                                                                        |
+| Auth                       | **Firebase Authentication on the free Spark plan: Email/Password + Google sign-in.** API verifies ID tokens                                                | Free. **Phone OTP is NOT free** (needs the pay-as-you-go plan, billed per SMS). Do not build phone OTP in v1 (see P1-01) |
+| File storage               | **Local: MinIO** (S3 API). Hosted later: a free-tier S3-compatible store (e.g. Cloudflare R2, verify)                                                      | Free locally                                                                                                             |
+| Cache/queues               | Redis + BullMQ. Local: Docker. Hosted: free-tier Redis if needed                                                                                           | Free locally                                                                                                             |
+| Email                      | **Local: Mailpit.** Staging/real: a free-tier email API (e.g. Resend or Brevo, verify limits)                                                              | Free within limits                                                                                                       |
+| Maps                       | **MapLibre GL JS + MapTiler free plan (development only).** Re-decide the tile provider before public launch                                               | Free for development; MapTiler's free plan is not for live commercial use                                                |
+| Geocoding / autocomplete   | Own list of Islamabad sectors and societies (DB table). No paid geocoding API                                                                              | Free                                                                                                                     |
+| Notifications              | In-app + email in v1. Web push (FCM is free) in Phase 4. **No SMS in v1**                                                                                  | SMS costs money (Section 8)                                                                                              |
+| Analytics                  | PostHog free tier or none in v1                                                                                                                            | Free within limits                                                                                                       |
+| CI/CD                      | GitHub Actions (free minutes), Dependabot alerts, `pnpm audit`, **gitleaks** (secret scanning), OWASP ZAP baseline scan on staging                         | Free. CodeQL and GitHub secret scanning are free only on public repos                                                    |
+| Error tracking             | Sentry free plan (optional until Phase 1 ends)                                                                                                             | Free within limits                                                                                                       |
+| Hosting (staging only)     | Free tiers of Vercel/Netlify (web) and Render/Fly/Railway (API), or run everything locally. Free plans sleep, have limits, and often forbid commercial use | **Not suitable for the public launch.** See Section 8                                                                    |
+| Payments                   | **None in v1.** Cash on completion / direct payment between user and provider                                                                              | Gateways need a registered business (Phase 4)                                                                            |
 
 ### Repo structure
+
 ```
 /
 ├── apps/
 │   ├── api/            # NestJS
 │   ├── web/            # Next.js
-│   └── mobile/         # Expo (Phase 5)
+│   └── mobile/         # Expo (optional, Phase 5)
 ├── packages/
-│   └── shared/         # zod schemas, types, constants
-├── infra/              # docker, deployment configs, IaC
-├── docs/               # ADRs, API notes, runbooks
+│   ├── shared/         # zod schemas, types, constants
+│   └── config/         # shared eslint, prettier, tsconfig
+├── infra/              # docker, deployment configs
+├── docs/               # ADRs, design specs, runbooks
+│   ├── adr/
+│   └── design/         # HOME_SCREEN_SPEC.md + home.reference.html
 ├── .github/
 │   ├── copilot-instructions.md
 │   └── workflows/
@@ -83,180 +104,206 @@ A user can be both `user` and `agent`/`provider` (roles are additive). Authoriza
 
 Use Prisma. All tables have `id` (uuid), `createdAt`, `updatedAt`. Soft delete (`deletedAt`) for user-generated content.
 
-- **User**: firebaseUid (unique), phone, email, name, avatarUrl, roles[], language, status (active/suspended)
+- **User**: firebaseUid (unique), email, phone (optional, user-entered contact number, not verified in v1), name, avatarUrl, roles[], language, status (active/suspended)
 - **AgentProfile**: userId, agencyName, bio, areasServed[], verificationStatus (none/pending/verified/rejected), verifiedAt
 - **ProviderProfile**: userId, businessName, categories[], bio, serviceAreas[], verificationStatus, ratingAvg, ratingCount, portfolio media
 - **VerificationDocument**: ownerUserId, type (cnic_front/cnic_back/license/other), storageKey (private), status, reviewedBy, reviewNote
 - **Property**: ownerUserId, agentProfileId?, purpose (sale/rent), type (house/flat/plot/commercial), title, description, pricePkr (int), areaValue, areaUnit (marla/kanal/sqft), bedrooms, bathrooms, furnished, amenities[], address text, sector/society, location (PostGIS point), status (draft/pending/active/sold/rented/expired/rejected), verifiedAt, featuredUntil, publishedAt, expiresAt
 - **PropertyMedia**: propertyId, storageKey, type (image/video), order, width, height
 - **PropertyPriceHistory**: propertyId, pricePkr, changedAt
-- **Favorite**: userId, propertyId
-- **SavedSearch**: userId, filters (json), alertFrequency
+- **Area**: name, kind (sector/society), city, centroid (PostGIS point), aliases[]
+- **Favorite**, **SavedSearch** (userId, filters json, alertFrequency)
 - **Conversation** / **Message**: participants, optional propertyId or serviceRequestId, body, readAt
 - **ServiceCategory**: slug (shifting, renovation, interior-design, electrician, plumber), name en/ur, active
 - **ServiceRequest**: userId, categoryId, propertyId?, description, address, location, preferredDate, budgetRange?, status (open/quoted/booked/in_progress/completed/cancelled), details (json per category)
-- **Quote**: serviceRequestId, providerProfileId, pricePkr, message, validUntil, status (sent/accepted/rejected/expired)
+- **Quote**: serviceRequestId, providerProfileId, pricePkr, message, validUntil, status
 - **Booking**: serviceRequestId, quoteId, scheduledAt, status, completedAt
-- **Review**: bookingId, reviewerId, providerProfileId, rating (1-5), comment, status (visible/hidden). One review per booking
+- **Review**: bookingId, reviewerId, providerProfileId, rating (1-5), comment, status. One per booking
 - **Payment** (Phase 4): bookingId, amountPkr, gateway, gatewayRef, status, escrowState
-- **Report**: reporterId, targetType (property/user/provider/message), targetId, reason, status
-- **Notification**: userId, type, payload, readAt
-- **AuditLog**: actorId, action, targetType, targetId, ip, metadata, createdAt (append-only)
+- **Report**, **Notification**, **AuditLog** (append-only)
 
-Indexes: Property (status, purpose, type, price, sector, GIST on location), ServiceRequest (status, categoryId), Message (conversationId, createdAt).
+Indexes: Property (status, purpose, type, price, areaId, GIST on location), ServiceRequest (status, categoryId), Message (conversationId, createdAt).
 
 ---
 
 ## 5. Security requirements (apply to every task)
 
-- Server-side authorization on every endpoint (role + ownership). Add a test for "user A cannot access user B's resource" for each resource
-- Input validation on all DTOs; whitelist and reject unknown fields
-- Parameterized queries only
-- Helmet, strict CORS allowlist, HTTPS only, secure headers on web (CSP)
-- Rate limiting: OTP requests, login, search, messaging, uploads, report submission
-- Uploads: validate by content type, size limits (images 10 MB, docs 10 MB), randomized keys, strip EXIF GPS from public images, verification documents in a private bucket accessed only via short-lived signed URLs by moderators
-- Secrets only via env/secret manager; `.env` git-ignored; secret scanning enabled
+- Server-side authorization on every endpoint (role + ownership). Test "user A cannot access user B's resource" for each resource
+- Input validation on all DTOs; whitelist and reject unknown fields. Parameterized queries only
+- Helmet, strict CORS allowlist, HTTPS in any deployed environment, secure headers and CSP on web
+- Rate limiting: login, search, messaging, uploads, report submission, contact reveal
+- Uploads: validate by content type, size limits (images 10 MB, docs 10 MB), randomized keys, strip EXIF GPS from public images. Verification documents in a private bucket, accessed only by moderators via short-lived signed URLs
+- Secrets only via env; `.env` git-ignored. **gitleaks runs in CI and as a pre-commit hook**. Firebase service account keys never committed
+- `NEXT_PUBLIC_*` variables are visible in the browser: never put secrets in them. Restrict the MapTiler key to allowed origins
 - No PII in logs; mask phone numbers and CNICs in admin UI unless needed
 - Audit log for admin/moderator actions and verification decisions
-- Payments: never handle raw card data; hosted checkout only; verify webhook signatures; idempotency keys
-- Dependency hygiene: Dependabot, `pnpm audit` in CI, CodeQL in CI
-- Account safety: OTP attempt limits, suspicious-login handling, ability for admin to suspend accounts
-- Data rights: user can delete account and export data (soft-delete + scheduled hard-delete)
-- Abuse protection: report buttons, listing duplicate detection, phone/contact number masking before inquiry (reduces scraping)
-- Backups: automated daily Postgres backups, tested restore
-- Before public launch: external or structured penetration test and OWASP ASVS Level 1 checklist review
+- Dependency hygiene: Dependabot alerts, `pnpm audit` in CI, lockfile committed
+- Account safety: admin accounts use Google sign-in with 2-step verification enabled; ability to suspend accounts
+- Data rights: user can delete account and export data
+- Abuse protection: report buttons, duplicate detection, contact details revealed only on click and rate-limited
+- Backups: scheduled `pg_dump` (local script now; automated when hosted), and test a restore at least once
+- Before public launch: self-run OWASP ZAP baseline scan, OWASP ASVS Level 1 checklist review, and a manual review of auth, uploads and admin code. An external penetration test is recommended but paid (Section 8)
 
 ---
 
 ## 6. Phases and tasks
 
-Each task has acceptance criteria (AC). A task is **done** only when: code + tests exist, lint passes, AC are verified, and docs/`.env.example` are updated.
+A task is **done** only when: code + tests exist, lint passes, acceptance criteria (AC) are verified, and docs/`.env.example` are updated.
 
-### Phase 0: Foundations (week 1-2)
+### Phase 0: Foundations
 
-- **P0-01 Monorepo setup.** pnpm workspaces, Turborepo, shared ESLint/Prettier/tsconfig, Husky + lint-staged, commit lint. *AC:* `pnpm lint`, `pnpm test`, `pnpm build` run from root.
-- **P0-02 Local dev environment.** docker-compose with Postgres+PostGIS, Redis, MinIO (S3), Mailpit. *AC:* `docker compose up` gives a working stack; README documents setup.
-- **P0-03 API skeleton.** NestJS app, config module with env validation, global validation pipe, Helmet, CORS, rate limiting, health endpoint, Swagger, structured logging with PII redaction. *AC:* `/health` works; invalid env fails startup.
-- **P0-04 Database + Prisma.** Schema for User first, migrations, seed script, PostGIS extension enabled. *AC:* migrate and seed run cleanly on empty DB.
-- **P0-05 Web skeleton.** Next.js with Tailwind, next-intl (en/ur, RTL), base layout, design tokens, responsive nav, error and loading states. *AC:* language switch flips direction; Lighthouse performance > 85 on home page.
-- **P0-06 Decisions record.** Create `docs/adr/` with decisions on map provider and SMS gateway (needs human input: see Section 7).
-- **P0-07 CI/CD.** GitHub Actions: lint, typecheck, test, build, `pnpm audit`, CodeQL; Dependabot config; PR template. *AC:* CI runs on every PR; main is protected.
-- **P0-08 Error tracking and logging.** Sentry in api and web. *AC:* a test error shows up in Sentry (with PII scrubbed).
-- **P0-09 Home screen.** Implement the public home page from `docs/design/HOME_SCREEN_SPEC.md`, using `docs/design/home.reference.html` as the visual reference. *AC:* see the acceptance criteria in the spec. Depends on P0-05.
+- **P0-01 Monorepo setup** _(partly done)_. Add Turborepo (`turbo.json`), shared ESLint/Prettier/tsconfig in `packages/config`, Husky + lint-staged + commitlint (conventional commits), gitleaks pre-commit hook. _AC:_ `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` run from root through Turborepo.
+- **P0-02 Local dev environment** _(done)_. Keep PostgreSQL on port 5433 in docs and `.env.example`.
+- **P0-03 API skeleton.** NestJS app, config module with env validation (startup fails on invalid env), global validation pipe, Helmet, CORS allowlist, rate limiting, `/health`, Swagger, structured logging with PII redaction. _AC:_ `/health` works; invalid env fails startup; tests included.
+- **P0-04 Database + Prisma.** Schema starting with User and Area, migrations, seed script (Islamabad sectors/societies), PostGIS enabled. `DATABASE_URL` uses port 5433. _AC:_ migrate and seed run cleanly on an empty DB.
+- **P0-05 Web skeleton.** Next.js with Tailwind, next-intl (en/ur, RTL), base layout, design tokens, error/loading states. Parts already exist from P0-09; audit and complete the rest. _AC:_ language switch flips direction; no hardcoded strings.
+- **P0-06 Maps decision.** Write `docs/adr/0001-maps.md`: MapLibre GL JS behind a `MapView` component; tile style URL and key from `NEXT_PUBLIC_MAP_STYLE_URL`; MapTiler free plan for development only; the tile provider must be re-decided before public launch (MapTiler paid, or self-hosted Protomaps/PMTiles). The map must always show MapTiler and OpenStreetMap attribution. SMS gateway decision is deferred (no SMS in v1). _AC:_ ADR exists; `.env.example` updated; `MapView` renders a map.
+- **P0-07 CI.** GitHub Actions: lint, typecheck, test, build, `pnpm audit`, gitleaks. Dependabot config; PR template. CodeQL only if the repo is public. _AC:_ CI runs on every PR. Branch protection on `main` is a human task (Section 7).
+- **P0-08 Error tracking (optional).** Sentry in api and web using the free plan, with PII scrubbing. May be postponed until the end of Phase 1.
+- **P0-09 Home screen** _(done)_. Spec: `docs/design/HOME_SCREEN_SPEC.md`.
 
-### Phase 1: Core marketplace MVP (week 3-8)
+### Phase 1: Core marketplace MVP
 
 **Auth and profiles**
-- **P1-01 Auth.** Firebase ID token guard in API, `POST /auth/session` creates/updates the User, role guard decorators, web login with phone OTP + email. *AC:* protected routes reject missing/invalid tokens; tests for role guards.
-- **P1-02 User profile.** View/update profile, language preference, avatar upload, account deletion request. *AC:* user can edit only own profile.
-- **P1-03 Agent onboarding.** Become-an-agent flow creates AgentProfile (pending). *AC:* agent can edit own profile only.
+
+- **P1-01 Auth (free).** Firebase ID token guard in the API, `POST /auth/session` creates/updates the User, role guard decorators. Web login with **Email/Password and Google only**. Do NOT implement phone OTP in v1. Users may enter a contact phone number in their profile (unverified, shown as such). For emulator testing use the Firebase Auth emulator. _AC:_ protected routes reject missing/invalid tokens; tests for role guards.
+- **P1-02 User profile.** View/update profile, language, avatar upload, account deletion request. _AC:_ user edits only own profile.
+- **P1-03 Agent onboarding.** Become-an-agent flow creates AgentProfile (pending).
 
 **Listings**
-- **P1-04 Property CRUD (API).** Create/edit/delete/publish with status workflow (draft → pending → active). Owner-only edit. Plan-based listing limits via config. *AC:* validation on all fields; ownership tests.
-- **P1-05 Media upload.** Pre-signed upload, image resize/compress to WebP in a BullMQ worker, EXIF strip, order, cover image, max 15 images. *AC:* oversized or non-image files are rejected.
-- **P1-06 Listing creation UI.** Multi-step form with autosave draft, map pin picker, sector/society autocomplete, mobile friendly, minimal required fields. *AC:* can post a listing in under 3 minutes on mobile.
-- **P1-07 Moderation queue.** Moderator UI to approve/reject new listings with reason. *AC:* only moderators access it; actions written to AuditLog.
-- **P1-08 Listing details page.** Gallery, specs, map, agent card, "Call / WhatsApp / Message" actions (contact revealed on click, rate-limited), share link, SEO (SSR, structured data, canonical URLs, sitemap). *AC:* Open Graph preview works; Lighthouse SEO > 90.
+
+- **P1-04 Property CRUD (API)** with status workflow (draft, pending, active). Owner-only edit. _AC:_ validation + ownership tests.
+- **P1-05 Media upload.** Pre-signed upload to MinIO (S3 API), resize/compress to WebP in a BullMQ worker, EXIF strip, ordering, max 15 images. _AC:_ oversized or non-image files rejected.
+- **P1-06 Listing creation UI.** Multi-step form with autosave draft, map pin picker, area autocomplete from the `Area` table. _AC:_ a listing can be posted in under 3 minutes on mobile.
+- **P1-07 Moderation queue.** Approve/reject listings with reason. Actions go to AuditLog.
+- **P1-08 Listing details page.** Gallery, specs, map, agent card, Message/Call actions (contact revealed on click, rate-limited), SEO (SSR, structured data, sitemap). _AC:_ Open Graph preview works.
 
 **Search**
-- **P1-09 Search API.** Filters: purpose, type, price range, area, bedrooms, bathrooms, furnished, amenities, sector/society, sort, cursor pagination; bounding-box query for map. *AC:* p95 < 300 ms on 10k seeded listings; indexes verified with EXPLAIN.
-- **P1-10 Search UI.** List + map split view, filter drawer, URL-synced filters, skeleton loaders, empty states. *AC:* shareable URLs reproduce the same search.
-- **P1-11 Favorites and saved searches.** Heart toggle; save search; daily email/push digest of new matches (BullMQ cron). *AC:* users can only read their own; alert job is idempotent.
+
+- **P1-09 Search API.** Filters (purpose, type, price, area, beds, baths, furnished, amenities), sort, cursor pagination, bounding-box query for map. _AC:_ p95 < 300 ms on 10k seeded listings; indexes verified with EXPLAIN.
+- **P1-10 Search UI.** List + map split view, filter drawer, URL-synced filters, skeletons, empty states.
+- **P1-11 Favorites and saved searches.** Heart toggle; saved search; daily email digest (BullMQ cron, sent via Mailpit locally). _AC:_ alert job is idempotent.
 
 **Communication and admin**
-- **P1-12 Inquiries and chat.** Conversation per user+listing, text messages, unread counts, polling or WebSocket, spam rate limits, block/report. *AC:* only participants can read; tests for access control.
-- **P1-13 Reports and abuse tools.** Report listing/user/message; moderator review; suspend user. *AC:* every action audited.
-- **P1-14 Admin panel (basic).** Users, listings, reports, verification queue, categories, feature flags. *AC:* admin-only; MFA required for admin accounts.
-- **P1-15 Seed data and demo.** Realistic seed script (Islamabad sectors, sample listings with placeholder images). *AC:* `pnpm seed` produces a demoable app.
-- **P1-16 Basic analytics.** Privacy-respecting events (search, listing view, contact click) via PostHog or Plausible. *AC:* no PII in events.
 
-**Exit criteria for Phase 1:** a real agent can sign up, post a listing, get it approved, and a buyer can find it via map search, favorite it, and message the agent. Security checklist in Section 5 reviewed.
+- **P1-12 Inquiries and chat.** Conversation per user+listing, text messages, unread counts, polling (WebSocket later), spam limits, block/report. _AC:_ only participants can read.
+- **P1-13 Reports and abuse tools.** Report, review, suspend. Every action audited.
+- **P1-14 Admin panel (basic).** Users, listings, reports, verification queue, categories, feature flags. Admin-only.
+- **P1-15 Seed data and demo.** Realistic seed script. `pnpm seed` gives a demoable app.
+- **P1-16 Analytics (optional).** Privacy-respecting events if PostHog free tier is used. No PII.
 
-### Phase 2: Trust and first service (week 9-12)
+**Exit criteria:** an agent can sign up, post a listing, get it approved, and a buyer can find it on the map, favorite it, and message the agent. Security checklist reviewed.
 
-- **P2-01 Verification flow.** Upload CNIC and documents to the private bucket; moderator reviews with signed URLs; status updates; "Verified" badge on agents/listings; notification on decision. *AC:* documents are never publicly accessible; access is audited.
-- **P2-02 Duplicate and fake listing detection.** Image hash and text similarity checks, same-phone multi-account flags, flagged-to-moderation. *AC:* known duplicates are flagged in tests.
-- **P2-03 Service categories and provider onboarding.** ServiceCategory seeded (electrician, plumber first), provider profile, service areas, portfolio photos, verification. *AC:* provider cannot appear publicly until verified (configurable).
-- **P2-04 Service request flow (electrician/plumber).** User picks a category, describes the issue with photos, address, and preferred time. Request is matched to verified providers in the area (notifications). *AC:* request visible only to the owner and matching providers.
-- **P2-05 Quotes and booking.** Providers send quotes; user accepts; booking created with a scheduled time; both sides can reschedule/cancel with rules. *AC:* state machine tested; invalid transitions are rejected.
-- **P2-06 Chat for service requests.** Reuse the P1-12 module with serviceRequestId context.
-- **P2-07 Completion and reviews.** Provider marks complete, user confirms, user leaves a review (one per booking), rating aggregates updated. *AC:* only booking participants can review; no duplicate reviews.
-- **P2-08 Listing-to-service integration.** On a listing page and a "saved home" page: "Need an electrician/plumber for this home?" prefilling address and location. *AC:* prefill works from listing.
+### Phase 2: Trust and first service
 
-### Phase 3: Remaining services (week 13-18)
+- **P2-01 Verification flow.** CNIC and documents to the private bucket; moderator review with signed URLs; Verified badge; email notification on decision. _AC:_ documents never public; access audited.
+- **P2-02 Duplicate/fake listing detection.** Image hash, text similarity, same-contact multi-account flags.
+- **P2-03 Service categories and provider onboarding** (electrician, plumber first). Provider hidden publicly until verified (configurable).
+- **P2-04 Service request flow.** User picks category, describes the issue with photos, address, preferred time. Matching providers are notified **by in-app notification and email**. _AC:_ request visible only to the owner and matching providers.
+- **P2-05 Quotes and booking.** Providers send quotes; user accepts; booking with schedule; reschedule/cancel rules. _AC:_ state machine tested, invalid transitions rejected.
+- **P2-06 Chat for service requests.** Reuse P1-12.
+- **P2-07 Completion and reviews.** One review per booking, only by booking participants.
+- **P2-08 Listing-to-service integration.** "Need an electrician/plumber for this home?" with prefilled address.
 
-- **P3-01 Home shifting.** Request details: from/to addresses, floor/lift info, inventory checklist, vehicle size, date. Quote comparison view. Optional: price estimator by distance and volume.
-- **P3-02 Home renovation.** Project request with scope (rooms, work types), photos, budget range, timeline; multi-stage quote with milestones. Site-visit scheduling.
-- **P3-03 Interior design.** Designer profiles with portfolio galleries; request consult; quote by package or per room; project milestones.
-- **P3-04 Provider dashboard.** Leads, quotes, bookings, earnings summary, availability calendar, response time stats.
-- **P3-05 Service marketplace pages.** SEO landing pages per category + sector (e.g. "plumber in G-13"), provider listing, filters, ratings.
+### Phase 3: Remaining services
 
-*AC for each:* per-category `details` validated with zod schemas in `packages/shared`; tests for the quote/booking state machine variations.
+- **P3-01 Home shifting.** From/to addresses, floor/lift, inventory checklist, vehicle size, date, quote comparison.
+- **P3-02 Home renovation.** Scope, photos, budget range, timeline, milestone quotes, site-visit scheduling.
+- **P3-03 Interior design.** Designer portfolios, consultation requests, package/per-room quotes.
+- **P3-04 Provider dashboard.** Leads, quotes, bookings, availability, response-time stats.
+- **P3-05 Service SEO pages** per category and sector (e.g. "plumber in G-13").
 
-### Phase 4: Money, trust, and growth (week 19-24)
+_AC for each:_ per-category `details` validated with zod in `packages/shared`; state machine tests.
 
-- **P4-01 Payments.** Gateway integration via hosted checkout (JazzCash/Easypaisa/cards), webhook signature verification, idempotency, payment records. Start with: promoted/featured listings and service booking deposits.
-- **P4-02 Escrow-style flow.** Hold deposit until job completion confirmation; dispute window; admin dispute tools. *Needs legal review before enabling (see Section 7).*
-- **P4-03 Subscriptions for agents.** Listing packages, featured slots, invoices.
-- **P4-04 Price insights.** Price-per-marla by sector from historical listings; price history chart per listing; "price drop" alerts.
-- **P4-05 Meilisearch migration** (only if needed): sync pipeline, typo tolerance, Urdu/English synonyms.
-- **P4-06 Notifications center.** In-app, push, email, SMS preferences.
-- **P4-07 Admin analytics dashboard** and finance reports.
+### Phase 4: Growth (some items need money or a registered business)
 
-### Phase 5: Mobile apps and scale (week 25+)
+- **P4-01 Web push and notification center** (FCM is free): in-app, push, email preferences.
+- **P4-02 Price insights.** Price per marla by sector, price history chart, price-drop alerts. (Free, uses your own data.)
+- **P4-03 Admin analytics dashboard.**
+- **P4-04 Meilisearch migration** (only if search is slow).
+- **P4-05 Payments** _(blocked until the business is registered and a gateway account is approved)_. Hosted checkout only, webhook signature verification, idempotency. Start with featured listings and booking deposits. Gateways usually charge per transaction; verify rates.
+- **P4-06 Escrow-style flow** _(needs legal review first)_.
+- **P4-07 Agent subscriptions and invoices.**
 
-- **P5-01 Expo app** reusing the shared package: auth, search, listing detail, favorites, chat, service requests, push notifications.
-- **P5-02 Performance and offline-tolerance:** image CDN tuning, caching, low-bandwidth mode.
-- **P5-03 Load testing and scaling:** k6 tests, DB tuning, read replica if needed.
-- **P5-04 Store releases:** Play Store and App Store submissions.
+### Phase 5: Optional and scale
 
----
-
-## 7. Tasks only a human can do (Copilot cannot)
-
-Complete these in parallel; several block specific tasks.
-
-| # | Task | Blocks |
-|---|---|---|
-| H1 | Register the business (SECP/sole proprietorship), open a business bank account, and get an NTN | Payments, app stores, contracts |
-| H2 | Create accounts and keys: GitHub org, Firebase, cloud provider, Mapbox/Google Maps, Sentry, email provider, SMS gateway (a local provider with reliable delivery in Pakistan) | P0-06 onward |
-| H3 | Buy the domain, set up DNS and email | Launch |
-| H4 | Apply for payment gateway merchant accounts (JazzCash/Easypaisa/bank gateway); this takes weeks and needs business documents | P4-01 |
-| H5 | Get legal advice: terms of service, privacy policy, agent/provider agreements, listing rules, CNIC data handling, escrow/payments rules, and any real estate advertising requirements in ICT. Do not rely on AI for this | Launch, P2-01, P4-02 |
-| H6 | Design: logo, brand colors, and key screens (Figma or similar); Copilot builds UI better from a reference design | P0-05 onward |
-| H7 | Write the content: Urdu translations (have a native speaker review), help pages, category descriptions | Launch |
-| H8 | Supply and onboard: recruit the first 50-100 agents and 30-50 verified providers per category in Islamabad, manually | Launch |
-| H9 | Review every pull request, especially auth, uploads, payments, and admin code | Always |
-| H10 | Test on real low-end Android phones and slow networks | Each phase |
-| H11 | Run a penetration test or structured security review before public launch | Launch |
-| H12 | Set up backups, uptime monitoring, an on-call/incident plan, and a support channel (WhatsApp/email) | Launch |
-| H13 | Define business rules: commission, listing fees, cancellation policy, provider vetting standards, review dispute rules | P2-05, P4 |
+- **P5-01 PWA polish.** Installable, offline-tolerant basics, low-bandwidth mode. (Free.)
+- **P5-02 Expo app** only if store apps are really needed (store fees apply).
+- **P5-03 Load testing** with k6 (free) and DB tuning.
 
 ---
 
-## 8. Launch checklist (Islamabad)
+## 7. Tasks only a human can do (all free options)
+
+| #   | Task                                                                                                                                                                                                                        | Free way                           |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| H1  | **GitHub plan:** apply for the GitHub Student Developer Pack (education.github.com/pack) with your university proof. It normally includes GitHub Pro, which allows branch protection on private repos (check current terms) | Free for students                  |
+| H2  | **Branch protection:** Settings > Branches > add rule for `main`: require a pull request and require the CI status check; block force pushes                                                                                | Free with Pro, or on a public repo |
+| H3  | Turn on **Dependabot alerts** (Settings > Code security)                                                                                                                                                                    | Free                               |
+| H4  | Decide public vs private repo. Public gives free CodeQL and secret scanning but exposes all code                                                                                                                            | Free                               |
+| H5  | **Firebase:** create a project on the **Spark plan** (no billing), enable Email/Password and Google sign-in, create a service account key, never commit it                                                                  | Free                               |
+| H6  | **MapTiler:** create a free account, create an API key, restrict allowed origins (`http://localhost:3000`, later your domain), put it in `.env` as part of `NEXT_PUBLIC_MAP_STYLE_URL`                                      | Free                               |
+| H7  | **Sentry** (optional): create a free account and two projects (Next.js, NestJS), put DSNs in `.env`                                                                                                                         | Free                               |
+| H8  | **Docker Desktop:** installed. Run `docker compose up -d` before working                                                                                                                                                    | Free                               |
+| H9  | **Brand:** name, logo (Canva or Figma free plan), colors. Key screens in Figma free plan                                                                                                                                    | Free                               |
+| H10 | **Urdu:** Copilot drafts translations; a native speaker reviews them. Use Noto Nastaliq Urdu or Noto Sans Arabic (Google Fonts)                                                                                             | Free                               |
+| H11 | **Review every PR** yourself, especially auth, uploads and admin code. Run the app on a real low-end Android phone                                                                                                          | Free                               |
+| H12 | **Supply:** recruit the first 50-100 agents and 30-50 providers per category manually (WhatsApp, visits)                                                                                                                    | Free (your time)                   |
+| H13 | Define business rules: commission, cancellation policy, provider vetting, review dispute rules                                                                                                                              | Free                               |
+| H14 | **Legal:** terms, privacy policy, agent/provider agreements, CNIC data handling, real estate advertising rules in ICT. Ask a lawyer or a university legal clinic; do not rely on AI                                         | Often not free (Section 8)         |
+
+**.env rules:** never commit `.env`. Only `.env.example` with empty values is committed. Rotate any key that was ever committed by mistake.
+
+---
+
+## 8. When money becomes necessary (not needed to build and test)
+
+| Item                                         | Why it cannot be free                                                  | Cheaper path                                                            |
+| -------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Domain name                                  | Yearly registration fee                                                | Needed only for staging/launch; use `localhost` until then              |
+| Production hosting (API, DB, storage)        | Free tiers sleep, have limits and often forbid commercial use          | Start with the cheapest paid VPS or a small managed plan; verify terms  |
+| Map tiles at launch                          | MapTiler free plan is not for live commercial use                      | MapTiler paid plan, or self-host Protomaps/PMTiles                      |
+| SMS OTP / SMS alerts                         | Per-message cost; Firebase phone auth needs the pay-as-you-go plan     | Email/Google login only until revenue exists; later a local SMS gateway |
+| Payments                                     | Needs a registered business and merchant account; per-transaction fees | Cash on completion in v1                                                |
+| App store accounts                           | Google Play one-time fee, Apple yearly fee                             | Ship as a PWA first                                                     |
+| Private-repo CodeQL / GitHub secret scanning | GitHub Advanced Security is paid                                       | gitleaks + Dependabot + `pnpm audit` + manual review                    |
+| External penetration test                    | Paid service                                                           | OWASP ZAP baseline + ASVS L1 self-review                                |
+| Legal documents                              | Lawyer time                                                            | University legal clinic, or the cheapest review you can find            |
+| Business registration                        | Government fees                                                        | Sole proprietorship is usually cheapest; check current rules            |
+
+---
+
+## 9. Launch checklist (Islamabad)
 
 - [ ] Phase 1 + Phase 2 exit criteria met; security checklist (Section 5) complete
-- [ ] Penetration test done; critical and high findings fixed
-- [ ] Backups verified by an actual restore
-- [ ] Terms, privacy policy, and agreements reviewed by a lawyer and published
-- [ ] 300+ quality listings seeded with real agents; 20+ verified providers per launch category
-- [ ] Monitoring and alerts live; support process ready
-- [ ] Soft launch to a limited group (agents + friends) for 2 weeks; fix issues
-- [ ] Public launch focusing on a few sectors first, then expand
+- [ ] ZAP scan and ASVS L1 review done; critical and high findings fixed
+- [ ] Backup restore tested
+- [ ] Terms and privacy policy reviewed by a lawyer and published
+- [ ] 300+ quality listings from real agents; 20+ verified providers per launch category
+- [ ] Hosting, domain and map tiles moved to proper (paid or approved) plans
+- [ ] Monitoring and a support channel (WhatsApp/email) ready
+- [ ] Soft launch to a limited group for 2 weeks, then public launch focusing on a few sectors first
 
 ---
 
-## 9. Prompt templates to use with Copilot
+## 10. Prompt templates to use with Copilot
 
 **Start a task:**
-> Read `EXECUTION_PLAN.md` and `.github/copilot-instructions.md`. Implement task **P1-04** only. First give me a short implementation plan (files to create/change). Wait for my approval, then implement it with tests.
+
+> Read `EXECUTION_PLAN.md` and `.github/copilot-instructions.md`. Implement task **P1-01** only. First give me a short implementation plan (files to create/change). Wait for my approval, then implement it with tests. Do not add any paid or card-requiring service.
+
+**Audit the repo against the plan:**
+
+> Audit the repository against tasks **P0-01 to P0-09**. For each task say done, partly done, or missing, and why. Do not change code.
 
 **Security review of a finished task:**
-> Review the code for task **P1-04** against Section 5 of `EXECUTION_PLAN.md`. List any broken access control, missing validation, injection risks, or data exposure. Add missing tests.
+
+> Review the code for task **P1-04** against Section 5 of `EXECUTION_PLAN.md`. List broken access control, missing validation, injection risks, or data exposure. Add missing tests.
 
 **Fix and verify:**
+
 > Run lint, typecheck, and tests. Fix failures without disabling rules or tests, then summarize.
 
 **Task done check:**
+
 > Verify each acceptance criterion for task **P1-04** against the code and tests. List any that are not met.
