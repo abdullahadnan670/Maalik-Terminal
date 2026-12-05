@@ -23,8 +23,21 @@
   --font-sans: var(--font-inter);
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; }
-button, input, select { font: inherit; }
-:focus-visible { outline: 3px solid #2457d6; outline-offset: 2px; }
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+:focus-visible {
+  outline: 3px solid #2457d6;
+  outline-offset: 2px;
+}

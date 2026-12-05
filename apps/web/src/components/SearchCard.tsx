@@ -20,9 +20,7 @@ export function SearchCard() {
   const matches = useMemo(
     () =>
       showSuggestions && location
-        ? ISLAMABAD_AREAS.filter((area) =>
-            area.toLowerCase().includes(location.toLowerCase()),
-          )
+        ? ISLAMABAD_AREAS.filter((area) => area.toLowerCase().includes(location.toLowerCase()))
         : [],
     [location, showSuggestions],
   );
@@ -69,7 +67,11 @@ export function SearchCard() {
           <>
             <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-body">
               {t("search.serviceCategory")}
-              <select className="min-h-12 rounded-xl border border-[#D0D5DD] px-3 text-[16px] text-ink" value={service} onChange={(event) => setService(event.target.value)}>
+              <select
+                className="min-h-12 rounded-xl border border-[#D0D5DD] px-3 text-[16px] text-ink"
+                value={service}
+                onChange={(event) => setService(event.target.value)}
+              >
                 <option value="shifting">{t("services.shiftingTitle")}</option>
                 <option value="renovation">{t("services.renovationTitle")}</option>
                 <option value="interior-design">{t("services.interiorTitle")}</option>
@@ -78,10 +80,15 @@ export function SearchCard() {
             </label>
             <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-body">
               {t("search.sector")}
-              <input className="min-h-12 w-full rounded-xl border border-[#D0D5DD] px-3.5 text-[16px] text-ink" value={location} onChange={(event) => {
-                setLocation(event.target.value);
-                setShowSuggestions(true);
-              }} placeholder={t("search.locationPlaceholder")} />
+              <input
+                className="min-h-12 w-full rounded-xl border border-[#D0D5DD] px-3.5 text-[16px] text-ink"
+                value={location}
+                onChange={(event) => {
+                  setLocation(event.target.value);
+                  setShowSuggestions(true);
+                }}
+                placeholder={t("search.locationPlaceholder")}
+              />
             </label>
           </>
         ) : (
@@ -102,12 +109,23 @@ export function SearchCard() {
                 aria-autocomplete="list"
               />
               {matches.length > 0 && (
-                <div id="location-options" role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 rounded-xl border border-line bg-white p-1 shadow-lg">
+                <div
+                  id="location-options"
+                  role="listbox"
+                  className="absolute inset-x-0 top-full z-20 mt-1 rounded-xl border border-line bg-white p-1 shadow-lg"
+                >
                   {matches.map((area) => (
-                    <button key={area} type="button" role="option" aria-selected={location === area} className="min-h-11 w-full rounded-lg px-3 text-start text-sm text-ink hover:bg-surface" onClick={() => {
-                      setLocation(area);
-                      setShowSuggestions(false);
-                    }}>
+                    <button
+                      key={area}
+                      type="button"
+                      role="option"
+                      aria-selected={location === area}
+                      className="min-h-11 w-full rounded-lg px-3 text-start text-sm text-ink hover:bg-surface"
+                      onClick={() => {
+                        setLocation(area);
+                        setShowSuggestions(false);
+                      }}
+                    >
                       {area}
                     </button>
                   ))}
@@ -116,7 +134,11 @@ export function SearchCard() {
             </label>
             <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-body">
               {t("search.type")}
-              <select className="min-h-12 rounded-xl border border-[#D0D5DD] px-3 text-[16px] text-ink" value={type} onChange={(event) => setType(event.target.value)}>
+              <select
+                className="min-h-12 rounded-xl border border-[#D0D5DD] px-3 text-[16px] text-ink"
+                value={type}
+                onChange={(event) => setType(event.target.value)}
+              >
                 <option value="">{t("search.anyType")}</option>
                 <option value="house">{t("search.house")}</option>
                 <option value="flat">{t("search.flat")}</option>
@@ -126,7 +148,11 @@ export function SearchCard() {
             </label>
             <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-body">
               {t("search.budget")}
-              <select className="min-h-12 rounded-xl border border-[#D0D5DD] px-3 text-[16px] text-ink" value={budget} onChange={(event) => setBudget(event.target.value)}>
+              <select
+                className="min-h-12 rounded-xl border border-[#D0D5DD] px-3 text-[16px] text-ink"
+                value={budget}
+                onChange={(event) => setBudget(event.target.value)}
+              >
                 <option value="">{t("search.anyBudget")}</option>
                 <option value="5000000">{t("search.under50")}</option>
                 <option value="10000000">{t("search.50to100")}</option>
@@ -135,7 +161,10 @@ export function SearchCard() {
             </label>
           </>
         )}
-        <button type="submit" className="min-h-12 rounded-xl bg-brand px-7 text-[16px] font-semibold text-white hover:bg-brand-dark">
+        <button
+          type="submit"
+          className="min-h-12 rounded-xl bg-brand px-7 text-[16px] font-semibold text-white hover:bg-brand-dark"
+        >
           {t("search.search")}
         </button>
       </form>
@@ -143,7 +172,12 @@ export function SearchCard() {
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
         <span>{t("hero.popular")}</span>
         {["F-6", "G-13", "E-11", "DHA", "Bahria Town"].map((area) => (
-          <button key={area} type="button" onClick={() => popularSearch(area)} className="min-h-11 rounded-full bg-brand-soft px-3.5 font-medium text-brand-dark">
+          <button
+            key={area}
+            type="button"
+            onClick={() => popularSearch(area)}
+            className="min-h-11 rounded-full bg-brand-soft px-3.5 font-medium text-brand-dark"
+          >
             {area}
           </button>
         ))}

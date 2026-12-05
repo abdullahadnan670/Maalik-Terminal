@@ -1,0 +1,16 @@
+{
+  "name": "Maalik Terminal",
+  "short_name": "Maalik",
+  "description": "Property and home services in Islamabad and Rawalpindi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2457D6",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -106,5 +106,16 @@
   "metadata": {
     "organization": "[YourBrand]",
     "description": "اسلام آباد اور راولپنڈی میں پراپرٹیز اور قابل اعتماد گھر کی سروسز تلاش کریں۔"
+  },
+  "base": {
+    "loading": "لوڈ ہو رہا ہے...",
+    "errorTitle": "کچھ غلط ہو گیا",
+    "errorDescription": "براہ کرم دوبارہ کوشش کریں۔",
+    "retry": "دوبارہ کوشش",
+    "notFoundTitle": "صفحہ نہیں ملا",
+    "notFoundDescription": "جو صفحہ آپ نے طلب کیا وہ موجود نہیں ہے۔",
+    "goHome": "ہوم پر جائیں",
+    "offlineTitle": "آپ آف لائن ہیں",
+    "offlineDescription": "جاری رکھنے کے لیے انٹرنیٹ سے دوبارہ جڑیں۔"
   }
 }

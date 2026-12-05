@@ -47,6 +47,9 @@ describe("ListingCard", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Call" }));
-    expect(screen.getByRole("link", { name: "+92511234567" })).toHaveAttribute("href", "tel:+92511234567");
+    expect(screen.getByRole("link", { name: "+92511234567" })).toHaveAttribute(
+      "href",
+      "tel:+92511234567",
+    );
   });
 });

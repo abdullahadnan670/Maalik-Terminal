@@ -12,7 +12,9 @@ export function StepList() {
     <div className="grid gap-6 md:grid-cols-3">
       {steps.map(([number, title, description]) => (
         <div key={number} className="flex flex-col gap-2.5">
-          <div className="flex size-11 items-center justify-center rounded-full bg-brand font-bold text-white">{number}</div>
+          <div className="flex size-11 items-center justify-center rounded-full bg-brand font-bold text-white">
+            {number}
+          </div>
           <h3 className="text-[19px] font-semibold text-ink">{title}</h3>
           <p className="text-[15px] leading-[1.5] text-muted">{description}</p>
         </div>

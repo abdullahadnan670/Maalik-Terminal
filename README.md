@@ -81,6 +81,23 @@ pnpm test
 pnpm build
 ```
 
+## Web development
+
+Run the responsive PWA web app:
+
+```bash
+pnpm --filter web dev
+```
+
+Open <http://localhost:3000>. Use the language switch to verify English/LTR and Urdu/RTL.
+
+Run web component and browser tests:
+
+```bash
+pnpm --filter web test
+pnpm --filter web test:e2e
+```
+
 ## API skeleton
 
 Start the API after the local infrastructure services are healthy:

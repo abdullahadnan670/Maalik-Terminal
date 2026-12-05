@@ -5,7 +5,24 @@ test("search from the home page", async ({ page }) => {
   const location = page.getByPlaceholder("Sector or society, e.g. F-11, DHA Phase 2");
   await location.fill("F-11");
   await page.getByRole("option", { name: "F-11" }).click();
-  await page.getByLabel("Type").selectOption("house");
+  await page.getByRole("combobox", { name: "Type" }).selectOption("house");
   await page.getByRole("button", { name: "Search" }).click();
   await expect(page).toHaveURL(/\/search\?.*purpose=sale.*sector=F-11.*type=house/);
+});
+
+test("switches the page to Urdu and RTL", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "اردو" }).first().click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ur");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+});
+
+test("exposes the PWA manifest", async ({ page, request }) => {
+  await page.goto("/");
+  const manifestResponse = await request.get("/manifest.webmanifest");
+  expect(manifestResponse.ok()).toBe(true);
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+    "href",
+    "/manifest.webmanifest",
+  );
 });

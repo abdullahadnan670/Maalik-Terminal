@@ -15,6 +15,12 @@ export function LocaleProvider({ locale, messages, children }: Props) {
     document.documentElement.dir = locale === "ur" ? "rtl" : "ltr";
   }, [locale]);
 
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/sw.js");
+    }
+  }, []);
+
   return (
     <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Karachi">
       {children}

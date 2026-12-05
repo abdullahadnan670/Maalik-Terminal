@@ -18,7 +18,9 @@ describe("SearchCard", () => {
       </NextIntlClientProvider>,
     );
 
-    fireEvent.change(screen.getByPlaceholderText("Sector or society, e.g. F-11, DHA Phase 2"), { target: { value: "F-11" } });
+    fireEvent.change(screen.getByPlaceholderText("Sector or society, e.g. F-11, DHA Phase 2"), {
+      target: { value: "F-11" },
+    });
     fireEvent.change(screen.getByLabelText("Type"), { target: { value: "house" } });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
