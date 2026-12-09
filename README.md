@@ -194,6 +194,15 @@ review the authenticated, cursor-paginated queue at
 the property and create an audit log record in the same database transaction;
 rejection feedback is available to the owner when reopening the draft.
 
+### Published property details
+
+Only active, non-deleted properties are available publicly through
+`GET /properties/public/:id`. Ready images are served with short-lived signed
+URLs; owner phone numbers are omitted until the rate-limited
+`POST /properties/public/:id/contact` action is requested. The web detail page
+is server-rendered, emits property metadata and structured data, and includes
+published detail routes in its sitemap.
+
 ### Creating a property listing
 
 Signed-in users can create or resume a draft at `/properties/new`. The

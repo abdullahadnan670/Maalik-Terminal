@@ -8,6 +8,8 @@ import { PropertyMediaProcessor } from './property-media.processor';
 import { PropertyMediaService } from './property-media.service';
 import { PROPERTY_MEDIA_QUEUE } from './property-media.constants';
 import { PropertiesService } from './properties.service';
+import { PublicPropertiesController } from './public-properties.controller';
+import { PublicPropertiesService } from './public-properties.service';
 
 @Module({
   imports: [
@@ -15,7 +17,16 @@ import { PropertiesService } from './properties.service';
     StorageModule,
     BullModule.registerQueue({ name: PROPERTY_MEDIA_QUEUE }),
   ],
-  controllers: [PropertiesController, PropertyMediaController],
-  providers: [PropertiesService, PropertyMediaService, PropertyMediaProcessor],
+  controllers: [
+    PropertiesController,
+    PropertyMediaController,
+    PublicPropertiesController,
+  ],
+  providers: [
+    PropertiesService,
+    PropertyMediaService,
+    PropertyMediaProcessor,
+    PublicPropertiesService,
+  ],
 })
 export class PropertiesModule {}

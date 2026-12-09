@@ -24,6 +24,7 @@
 | P1-05 Media upload      | Done (private presigned uploads, image validation and WebP processing, ordering, limits, tests passing)                                                  |
 | P1-06 Listing creation  | Done (bilingual autosaving form, active-area autocomplete, PostGIS map pin, review submission, tests passing)                                            |
 | P1-07 Moderation queue  | Done (role-protected review queue, transactional approve/reject with audit records, owner-visible rejection feedback, tests passing)                     |
+| P1-08 Listing details   | Done (SSR detail page, gallery, map, agent/contact actions, SEO, structured data, and sitemap; chat continues in P1-12)                                  |
 
 ---
 

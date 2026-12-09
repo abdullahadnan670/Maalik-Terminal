@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { getApiUrl } from "@/lib/api-url";
 
 export type Listing = {
   id: string;
@@ -17,13 +19,14 @@ export type Listing = {
   bathrooms?: number;
   coverUrl?: string;
   verified?: boolean;
-  phone?: string;
 };
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const t = useTranslations("listings");
   const [saved, setSaved] = useState(false);
-  const [contactVisible, setContactVisible] = useState(false);
+  const [phone, setPhone] = useState<string | null>(null);
+  const [contactLoading, setContactLoading] = useState(false);
+  const [contactFailed, setContactFailed] = useState(false);
   const location = listing.sector || listing.society || "";
   const price = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(
     listing.pricePkr,
@@ -35,6 +38,28 @@ export function ListingCard({ listing }: { listing: Listing }) {
   ]
     .filter(Boolean)
     .join(" · ");
+
+  async function revealContact() {
+    if (phone) {
+      setPhone(null);
+      return;
+    }
+
+    setContactLoading(true);
+    setContactFailed(false);
+    try {
+      const response = await fetch(getApiUrl(`/properties/public/${listing.id}/contact`), {
+        method: "POST",
+      });
+      if (!response.ok) throw new Error("Contact request failed");
+      const result = (await response.json()) as { phone: string };
+      setPhone(result.phone);
+    } catch {
+      setContactFailed(true);
+    } finally {
+      setContactLoading(false);
+    }
+  }
 
   return (
     <article className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-white">
@@ -84,31 +109,37 @@ export function ListingCard({ listing }: { listing: Listing }) {
           {listing.purpose === "rent" ? " / month" : ""}
         </div>
         <a
-          href={`/listings/${listing.id}`}
+          href={`/properties/${listing.id}`}
           className="text-[15px] font-medium text-ink hover:text-brand"
         >
           {listing.title}
         </a>
         {location && <div className="text-sm text-muted">{location}, Islamabad</div>}
         {area && <div className="text-sm text-muted">{area}</div>}
-        {contactVisible && listing.phone && (
-          <a href={`tel:${listing.phone}`} className="mt-1 text-sm font-semibold text-brand">
-            {listing.phone}
+        {phone && (
+          <a href={`tel:${phone}`} className="mt-1 text-sm font-semibold text-brand">
+            {phone}
           </a>
         )}
+        {contactFailed && (
+          <p className="text-sm text-red-700" role="alert">
+            {t("contactFailed")}
+          </p>
+        )}
         <div className="mt-2 flex gap-2">
-          <button
-            type="button"
+          <Link
+            href={`/sign-in?returnTo=${encodeURIComponent(`/properties/${listing.id}`)}`}
             className="min-h-11 flex-1 rounded-xl bg-brand text-[15px] font-semibold text-white hover:bg-brand-dark"
           >
             {t("message")}
-          </button>
+          </Link>
           <button
             type="button"
-            onClick={() => setContactVisible((value) => !value)}
+            disabled={contactLoading}
+            onClick={() => void revealContact()}
             className="min-h-11 flex-1 rounded-xl border border-[#D0D5DD] text-[15px] font-semibold text-ink"
           >
-            {contactVisible ? t("hideContact") : t("call")}
+            {contactLoading ? t("loadingContact") : phone ? t("hideContact") : t("call")}
           </button>
         </div>
       </div>
