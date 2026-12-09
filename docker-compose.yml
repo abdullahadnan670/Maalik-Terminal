@@ -36,7 +36,7 @@ services:
       start_period: 10s
 
   minio:
-    image: bitnamilegacy/minio:latest
+    image: bitnamilegacy/minio:2025.7.23-debian-12-r5
     restart: unless-stopped
     user: "0"
     command: ["server", "/data", "--console-address", ":9001"]
@@ -56,7 +56,7 @@ services:
       start_period: 20s
 
   mailpit:
-    image: axllent/mailpit:latest
+    image: axllent/mailpit:v1.27.11
     restart: unless-stopped
     ports:
       - "${MAILPIT_SMTP_PORT:-1025}:1025"

@@ -20,12 +20,23 @@ async function main(): Promise<void> {
     },
     orderBy: { firebaseUid: 'asc' },
   });
+  const areas = await prisma.area.findMany({
+    select: {
+      name: true,
+      slug: true,
+      type: true,
+      city: true,
+    },
+    orderBy: { name: 'asc' },
+  });
 
   console.log(
     JSON.stringify({
       postgis: extension.some((row) => row.name === 'postgis'),
       userCount: users.length,
       users,
+      areaCount: areas.length,
+      areas,
     }),
   );
 }

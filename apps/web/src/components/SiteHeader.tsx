@@ -3,7 +3,51 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useAuth } from "./AuthProvider";
 import { LanguageSwitch } from "./LanguageSwitch";
+
+function AccountAction({ className }: { className: string }) {
+  const t = useTranslations("nav");
+  const { user, error, signOutUser } = useAuth();
+  const [signOutFailed, setSignOutFailed] = useState(false);
+
+  async function handleSignOut() {
+    setSignOutFailed(false);
+    try {
+      await signOutUser();
+    } catch {
+      setSignOutFailed(true);
+    }
+  }
+
+  if (!user) {
+    return (
+      <>
+        <Link className={className} href="/sign-in">
+          {t("signIn")}
+        </Link>
+        {error && (
+          <span className="text-xs text-red-700" role="alert">
+            {t("authStateFailed")}
+          </span>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <button className={className} onClick={() => void handleSignOut()} type="button">
+        {t("signOut")}
+      </button>
+      {signOutFailed && (
+        <span className="text-xs text-red-700" role="alert">
+          {t("signOutFailed")}
+        </span>
+      )}
+    </>
+  );
+}
 
 export function SiteHeader() {
   const t = useTranslations("nav");
@@ -51,22 +95,12 @@ export function SiteHeader() {
           </a>
           <div className="mt-2 flex items-center gap-2 md:hidden">
             <LanguageSwitch compact />
-            <a
-              className="min-h-11 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white"
-              href="/sign-in"
-            >
-              {t("signIn")}
-            </a>
+            <AccountAction className="min-h-11 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white" />
           </div>
         </nav>
         <div className="hidden items-center gap-2 md:flex">
           <LanguageSwitch compact />
-          <a
-            className="min-h-11 rounded-full bg-ink px-[22px] py-3 text-sm font-semibold text-white"
-            href="/sign-in"
-          >
-            {t("signIn")}
-          </a>
+          <AccountAction className="min-h-11 rounded-full bg-ink px-[22px] py-3 text-sm font-semibold text-white" />
         </div>
       </div>
     </header>

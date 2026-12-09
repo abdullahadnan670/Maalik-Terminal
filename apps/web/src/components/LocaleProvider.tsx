@@ -2,6 +2,7 @@
 
 import { NextIntlClientProvider } from "next-intl";
 import { useEffect } from "react";
+import { AuthProvider } from "./AuthProvider";
 
 type Props = {
   locale: "en" | "ur";
@@ -22,8 +23,10 @@ export function LocaleProvider({ locale, messages, children }: Props) {
   }, []);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Karachi">
-      {children}
-    </NextIntlClientProvider>
+    <AuthProvider>
+      <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Karachi">
+        {children}
+      </NextIntlClientProvider>
+    </AuthProvider>
   );
 }

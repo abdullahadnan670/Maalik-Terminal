@@ -1,26 +1,28 @@
 import 'reflect-metadata';
+import dotenv from 'dotenv';
 import { ValidationPipe } from '@nestjs/common';
+import type { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
+import type { Server } from 'node:http';
 import { AppModule } from './app.module';
 import { StructuredLogger } from './logging/structured.logger';
-import {
-  initSentry,
-  setupNestSentryErrorHandler,
-} from './observability/sentry';
+import { initSentry } from './observability/sentry';
 
 export async function createApplication() {
+  dotenv.config({ path: '../../.env', override: false });
   initSentry(
     process.env.SENTRY_DSN,
     process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV ?? 'development',
   );
   const logger = new StructuredLogger();
-  const app = await NestFactory.create(AppModule, { logger });
+  const app = await NestFactory.create<INestApplication<Server>>(AppModule, {
+    logger,
+  });
 
   app.use(helmet());
-  setupNestSentryErrorHandler(app);
 
   const config = app.get(ConfigService);
   const allowedOrigins = (config.get<string>('CORS_ORIGINS') ?? '')
@@ -50,13 +52,16 @@ export async function createApplication() {
     }),
   );
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Maalik Terminal API')
-    .setDescription('Property and home services platform API')
-    .setVersion('1.0')
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('docs', app, document);
+  if (process.env.NODE_ENV !== 'production') {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Maalik Terminal API')
+      .setDescription('Property and home services platform API')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('docs', app, document);
+  }
 
   return app;
 }

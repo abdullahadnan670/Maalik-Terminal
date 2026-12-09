@@ -176,3 +176,20 @@ pnpm --filter api db:verify
 ```
 
 The first migration enables the PostGIS extension and creates the initial `User` table.
+
+## Firebase authentication
+
+P1-01 uses Firebase Authentication for Email/Password and Google sign-in. In
+Firebase Console, enable only those two providers and copy the web app settings
+to the `NEXT_PUBLIC_FIREBASE_*` entries in `.env`. Set `FIREBASE_PROJECT_ID`
+to the same project ID. The API verifies Firebase ID tokens and creates a
+database user through `POST /auth/session`; it does not accept a client-supplied
+user ID or role.
+
+For local development, set `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST` and
+`FIREBASE_AUTH_EMULATOR_HOST` to the Auth emulator host and port (for example
+`127.0.0.1:9099`), then start the emulator with
+`firebase emulators:start --only auth --project YOUR_FIREBASE_PROJECT_ID`.
+Without the emulator, the API uses Google Application Default Credentials;
+point `GOOGLE_APPLICATION_CREDENTIALS` to a service account file stored
+outside this repository. Never commit that file.

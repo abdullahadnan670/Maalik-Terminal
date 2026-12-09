@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-noto-arabic",
+});
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
@@ -41,7 +45,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       data-scroll-behavior="smooth"
       className="h-full"
     >
-      <body className={`${inter.variable} min-h-full bg-white font-sans text-ink antialiased`}>
+      <body
+        className={`${inter.variable} ${notoSansArabic.variable} min-h-full bg-white font-sans text-ink antialiased`}
+      >
         <LocaleProvider locale={locale} messages={messages}>
           {children}
         </LocaleProvider>

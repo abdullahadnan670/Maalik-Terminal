@@ -11,9 +11,24 @@ describe('Sentry PII scrubbing', () => {
       }),
     ).toEqual({
       authorization: '[REDACTED]',
-      phone: '[REDACTED_PHONE]',
+      phone: '[REDACTED]',
       message: 'CNIC [REDACTED_CNIC]',
       safe: 'visible',
+    });
+  });
+
+  it('handles circular values and does not redact ordinary numbers', () => {
+    const circular: { name: string; self?: unknown } = { name: 'safe' };
+    circular.self = circular;
+
+    expect(
+      scrubSentryValue({
+        epoch: 1700000000000,
+        circular,
+      }),
+    ).toEqual({
+      epoch: 1700000000000,
+      circular: { name: 'safe', self: '[CIRCULAR]' },
     });
   });
 });

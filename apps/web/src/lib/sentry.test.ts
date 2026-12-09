@@ -15,4 +15,19 @@ describe("scrubSentryValue", () => {
       body: "CNIC [REDACTED_CNIC]",
     });
   });
+
+  it("handles circular values and leaves ordinary numbers intact", () => {
+    const circular: { name: string; self?: unknown } = { name: "safe" };
+    circular.self = circular;
+
+    expect(
+      scrubSentryValue({
+        epoch: 1700000000000,
+        circular,
+      }),
+    ).toEqual({
+      epoch: 1700000000000,
+      circular: { name: "safe", self: "[CIRCULAR]" },
+    });
+  });
 });

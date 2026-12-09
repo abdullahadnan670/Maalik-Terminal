@@ -32,6 +32,10 @@ html {
 body {
   margin: 0;
 }
+[dir="rtl"] body {
+  font-family: var(--font-noto-arabic), sans-serif;
+  line-height: 1.8;
+}
 button,
 input,
 select {
@@ -40,4 +44,10 @@ select {
 :focus-visible {
   outline: 3px solid #2457d6;
   outline-offset: 2px;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
 }

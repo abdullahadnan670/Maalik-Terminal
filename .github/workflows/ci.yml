@@ -12,6 +12,20 @@ jobs:
   validate:
     name: Lint, typecheck, test, and build
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.5-alpine
+        env:
+          POSTGRES_DB: maalik
+          POSTGRES_USER: maalik
+          POSTGRES_PASSWORD: maalik_dev_password
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U maalik -d maalik"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     env:
       NEXT_PUBLIC_API_URL: http://localhost:3001
       NEXT_PUBLIC_MAP_STYLE_URL: https://api.maptiler.com/maps/streets-v4/style.json
@@ -37,6 +51,12 @@ jobs:
       - name: Generate Prisma client
         run: pnpm --filter api prisma:generate
 
+      - name: Deploy Prisma migration
+        run: pnpm --filter api prisma:deploy
+
+      - name: Seed Prisma database
+        run: pnpm --filter api prisma:seed
+
       - name: Lint
         run: pnpm lint
 
@@ -48,6 +68,15 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter web exec playwright install --with-deps chromium
+
+      - name: Run API e2e tests
+        run: pnpm --filter api test:e2e
+
+      - name: Run web e2e tests
+        run: pnpm --filter web test:e2e
 
   dependencies:
     name: Dependency audit
@@ -71,8 +100,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Audit dependencies
-        continue-on-error: true
-        run: pnpm audit --audit-level=high || true
+        run: pnpm audit --audit-level=high
 
   secrets:
     name: Secret scan

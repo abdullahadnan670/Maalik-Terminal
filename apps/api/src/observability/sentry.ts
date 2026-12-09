@@ -1,12 +1,16 @@
 import * as Sentry from '@sentry/nestjs';
-import type { INestApplication } from '@nestjs/common';
-
 const SENSITIVE_KEY =
-  /authorization|cookie|password|secret|token|firebase|email/i;
-const PHONE_PATTERN = /(?:\+92|0)?[1-9]\d{9}/g;
+  /authorization|cookie|password|secret|token|firebase|cnic|phone|email|address/i;
+const PHONE_PATTERN = /\+92\d{10}|0\d{10}/g;
 const CNIC_PATTERN = /\b\d{5}-\d{7}-\d\b/g;
 
-export function scrubSentryValue(value: unknown): unknown {
+export function scrubSentryValue(
+  value: unknown,
+  seen = new WeakSet<object>(),
+  key?: string,
+): unknown {
+  if (key && SENSITIVE_KEY.test(key)) return '[REDACTED]';
+
   if (typeof value === 'string') {
     return value
       .replace(PHONE_PATTERN, '[REDACTED_PHONE]')
@@ -14,14 +18,18 @@ export function scrubSentryValue(value: unknown): unknown {
   }
 
   if (Array.isArray(value)) {
-    return value.map(scrubSentryValue);
+    if (seen.has(value)) return '[CIRCULAR]';
+    seen.add(value);
+    return value.map((item) => scrubSentryValue(item, seen));
   }
 
   if (value && typeof value === 'object') {
+    if (seen.has(value)) return '[CIRCULAR]';
+    seen.add(value);
     return Object.fromEntries(
       Object.entries(value).map(([key, nested]) => [
         key,
-        SENSITIVE_KEY.test(key) ? '[REDACTED]' : scrubSentryValue(nested),
+        scrubSentryValue(nested, seen, key),
       ]),
     );
   }
@@ -39,10 +47,4 @@ export function initSentry(dsn: string | undefined, environment: string): void {
       return scrubSentryValue(event) as typeof event;
     },
   });
-}
-
-export function setupNestSentryErrorHandler(app: INestApplication): void {
-  if (process.env.SENTRY_DSN) {
-    Sentry.setupExpressErrorHandler(app);
-  }
 }

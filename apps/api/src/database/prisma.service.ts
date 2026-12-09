@@ -7,12 +7,10 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   async onModuleInit(): Promise<void> {
-    const connect = this.$connect.bind(this) as () => Promise<void>;
-    await connect();
+    await this.$connect();
   }
 
   async onModuleDestroy(): Promise<void> {
-    const disconnect = this.$disconnect.bind(this) as () => Promise<void>;
-    await disconnect();
+    await this.$disconnect();
   }
 }

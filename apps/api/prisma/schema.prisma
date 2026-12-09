@@ -26,6 +26,11 @@ enum UserStatus {
   suspended
 }
 
+enum AreaType {
+  sector
+  society
+}
+
 model User {
   id          String       @id @default(uuid()) @db.Uuid
   firebaseUid String       @unique
@@ -42,4 +47,20 @@ model User {
 
   @@index([status])
   @@index([deletedAt])
+}
+
+model Area {
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String    @unique
+  type      AreaType
+  city      String
+  location  Unsupported("geometry(Point,4326)")?
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([type])
+  @@index([active])
+  @@index([location], type: Gist)
 }

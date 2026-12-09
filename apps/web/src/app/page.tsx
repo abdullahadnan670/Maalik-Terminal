@@ -49,7 +49,7 @@ function FeaturedListings() {
             {t("title")}
           </h2>
           <a href="/search" className="min-h-11 py-2 text-[15px] font-semibold text-brand">
-            {t("seeAll")} →
+            {t("seeAll")}
           </a>
         </div>
         {status === "loading" && (

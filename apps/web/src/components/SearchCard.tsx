@@ -3,7 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ISLAMABAD_AREAS } from "../../../../packages/shared/constants/areas";
+import { ISLAMABAD_AREAS } from "@repo/shared/constants/areas";
 
 type Tab = "buy" | "rent" | "services";
 

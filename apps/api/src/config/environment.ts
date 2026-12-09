@@ -44,6 +44,18 @@ export class EnvironmentVariables {
   @IsOptional()
   @IsString()
   SENTRY_ENVIRONMENT?: string;
+
+  @IsOptional()
+  @IsString()
+  FIREBASE_PROJECT_ID?: string;
+
+  @IsOptional()
+  @IsString()
+  FIREBASE_AUTH_EMULATOR_HOST?: string;
+
+  @IsOptional()
+  @IsString()
+  GOOGLE_APPLICATION_CREDENTIALS?: string;
 }
 
 export function validateEnvironment(

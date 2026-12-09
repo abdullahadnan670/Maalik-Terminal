@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -8,6 +8,8 @@ import { validateEnvironment } from './config/environment';
 import { HealthController } from './health/health.controller';
 import { PrismaModule } from './database/prisma.module';
 import { DiagnosticsController } from './observability/diagnostics.controller';
+import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -25,7 +27,9 @@ import { DiagnosticsController } from './observability/diagnostics.controller';
         },
       ],
     }),
+    SentryModule.forRoot(),
     PrismaModule,
+    AuthModule,
   ],
   controllers: [AppController, HealthController, DiagnosticsController],
   providers: [
@@ -33,6 +37,10 @@ import { DiagnosticsController } from './observability/diagnostics.controller';
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_FILTER,
+      useClass: SentryGlobalFilter,
     },
   ],
 })

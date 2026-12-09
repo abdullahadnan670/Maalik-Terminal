@@ -6,12 +6,18 @@
 
 ## Status (update after each task)
 
-| Task                    | Status                                                                                                                |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| P0-01 Monorepo          | Partly done (pnpm workspaces + root scripts exist; Turborepo, shared configs, Husky, lint-staged, commitlint missing) |
-| P0-02 Local environment | Done (Postgres/PostGIS on port 5433, Redis, MinIO, Mailpit)                                                           |
-| P0-03 to P0-08          | Not started                                                                                                           |
-| P0-09 Home screen       | Done (English/Urdu, RTL, tests passing)                                                                               |
+| Task                    | Status                                                                                                                                                          |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0-01 Monorepo          | Done                                                                                                                                                            |
+| P0-02 Local environment | Done                                                                                                                                                            |
+| P0-03 API skeleton      | Done                                                                                                                                                            |
+| P0-04 Database + Prisma | Done (User and Area models, migrations, and seed script)                                                                                                        |
+| P0-05 Web skeleton      | Done                                                                                                                                                            |
+| P0-06 Maps decision     | Done                                                                                                                                                            |
+| P0-07 CI                | Done                                                                                                                                                            |
+| P0-08 Error tracking    | Partly done (integration and PII scrubbing are implemented; live DSNs are optional)                                                                             |
+| P0-09 Home screen       | Done (English/Urdu, RTL, tests passing)                                                                                                                         |
+| P1-01 Auth              | In progress (global auth hardening and tests implemented; local Google emulator/API session verified; live Firebase provider/domain settings remain unverified) |
 
 ---
 

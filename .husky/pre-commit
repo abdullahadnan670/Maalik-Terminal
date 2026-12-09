@@ -1,4 +1,6 @@
 pnpm exec lint-staged
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks git --staged --redact --config=.gitleaks.toml
+else
+  echo "WARNING: gitleaks is not on PATH; secret scanning is being skipped." >&2
 fi

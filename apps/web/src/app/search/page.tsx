@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { SearchCard } from "@/components/SearchCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MapView } from "@/components/MapView";
 
 export default function SearchPage() {
   const t = useTranslations("base");
@@ -30,6 +31,7 @@ export default function SearchPage() {
             <p className="mt-1 text-ink">{selectedFilters}</p>
           </div>
         )}
+        <MapView className="h-[360px]" />
       </main>
       <SiteFooter />
     </>

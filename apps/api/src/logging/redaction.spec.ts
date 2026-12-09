@@ -11,9 +11,28 @@ describe('redactValue', () => {
 
     expect(result).toEqual({
       authorization: '[REDACTED]',
-      phone: '[REDACTED_PHONE]',
+      phone: '[REDACTED]',
       bio: 'CNIC [REDACTED_CNIC]',
       nested: { firebaseToken: '[REDACTED]', safe: 'visible' },
+    });
+  });
+
+  it('does not over-redact ordinary numbers and handles circular objects', () => {
+    const circular: { name: string; self?: unknown } = { name: 'safe' };
+    circular.self = circular;
+
+    expect(
+      redactValue({
+        epoch: 1700000000000,
+        pricePkr: 1500000000,
+        requestId: 'REQ-123',
+        circular,
+      }),
+    ).toEqual({
+      epoch: 1700000000000,
+      pricePkr: 1500000000,
+      requestId: 'REQ-123',
+      circular: { name: 'safe', self: '[CIRCULAR]' },
     });
   });
 });

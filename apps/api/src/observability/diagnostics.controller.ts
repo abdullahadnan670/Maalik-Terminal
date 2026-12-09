@@ -5,8 +5,10 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import * as Sentry from '@sentry/nestjs';
+import { Public } from '../modules/auth/auth.decorators';
 
 @Controller('diagnostics')
+@Public()
 export class DiagnosticsController {
   @Get('sentry-test')
   sentryTest(): never {
