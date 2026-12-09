@@ -193,3 +193,21 @@ For local development, set `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST` and
 Without the emulator, the API uses Google Application Default Credentials;
 point `GOOGLE_APPLICATION_CREDENTIALS` to a service account file stored
 outside this repository. Never commit that file.
+
+## User profile
+
+The authenticated profile endpoints are `GET/PATCH /users/me`,
+`POST /users/me/avatar`, and `POST /users/me/deletion-request`. The profile
+route only acts on the Firebase-authenticated user. Contact phone numbers are
+optional and unverified; a deletion request is recorded for review and does not
+immediately sign the user out or remove their account.
+
+Avatar uploads accept JPEG, PNG, or WebP up to 10 MB. The API validates image
+content, re-encodes it as WebP, and stores it in the private MinIO/S3 bucket.
+Set the `S3_*` values in `.env`; `S3_ENDPOINT` is reachable by the API, while
+`S3_PUBLIC_ENDPOINT` must be reachable by the browser for short-lived signed
+avatar URLs. Apply the profile schema migration with:
+
+```bash
+pnpm --filter api prisma:deploy
+```

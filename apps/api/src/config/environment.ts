@@ -4,6 +4,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  IsUrl,
   Min,
   validateSync,
 } from 'class-validator';
@@ -56,6 +57,30 @@ export class EnvironmentVariables {
   @IsOptional()
   @IsString()
   GOOGLE_APPLICATION_CREDENTIALS?: string;
+
+  @IsOptional()
+  @IsUrl({ protocols: ['http', 'https'], require_tld: false })
+  S3_ENDPOINT?: string;
+
+  @IsOptional()
+  @IsUrl({ protocols: ['http', 'https'], require_tld: false })
+  S3_PUBLIC_ENDPOINT?: string;
+
+  @IsOptional()
+  @IsString()
+  S3_ACCESS_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  S3_SECRET_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  S3_REGION?: string;
+
+  @IsOptional()
+  @IsString()
+  S3_BUCKET_PRIVATE?: string;
 }
 
 export function validateEnvironment(
@@ -88,6 +113,26 @@ export function validateEnvironment(
   if (typeof config.REDIS_URL !== 'string' || config.REDIS_URL.trim() === '') {
     throw new Error(
       'Invalid environment configuration: REDIS_URL must not be empty',
+    );
+  }
+
+  const storageVariables = [
+    'S3_ENDPOINT',
+    'S3_ACCESS_KEY',
+    'S3_SECRET_KEY',
+    'S3_BUCKET_PRIVATE',
+  ];
+  const hasStorageConfiguration = storageVariables.some(
+    (key) => typeof config[key] === 'string' && config[key] !== '',
+  );
+  if (
+    hasStorageConfiguration &&
+    storageVariables.some(
+      (key) => typeof config[key] !== 'string' || config[key] === '',
+    )
+  ) {
+    throw new Error(
+      'Invalid environment configuration: S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY, and S3_BUCKET_PRIVATE must be configured together',
     );
   }
 

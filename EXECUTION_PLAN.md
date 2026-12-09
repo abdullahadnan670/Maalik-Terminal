@@ -18,6 +18,7 @@
 | P0-08 Error tracking    | Partly done (integration and PII scrubbing are implemented; live DSNs are optional)                                                                             |
 | P0-09 Home screen       | Done (English/Urdu, RTL, tests passing)                                                                                                                         |
 | P1-01 Auth              | In progress (global auth hardening and tests implemented; local Google emulator/API session verified; live Firebase provider/domain settings remain unverified) |
+| P1-02 User profile      | Done (self-service profile, language, private avatar upload, deletion request, bilingual UI, tests passing)                                                     |
 
 ---
 

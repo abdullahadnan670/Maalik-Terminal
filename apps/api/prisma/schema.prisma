@@ -38,15 +38,18 @@ model User {
   email       String?
   name        String?
   avatarUrl   String?
+  avatarKey   String?
   roles       UserRole[]
   language    UserLanguage @default(en)
   status      UserStatus   @default(active)
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   deletedAt   DateTime?
+  deletionRequestedAt DateTime?
 
   @@index([status])
   @@index([deletedAt])
+  @@index([deletionRequestedAt])
 }
 
 model Area {

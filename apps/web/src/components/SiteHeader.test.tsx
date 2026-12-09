@@ -29,6 +29,7 @@ const messages = {
     buy: "Buy",
     menu: "Open navigation menu",
     postListing: "Post a listing",
+    profile: "My profile",
     rent: "Rent",
     services: "Services",
     signIn: "Sign in",
@@ -60,6 +61,7 @@ describe("SiteHeader authentication action", () => {
     const signOutButtons = await screen.findAllByRole("button", {
       name: "Sign out",
     });
+    expect(screen.getAllByRole("link", { name: "My profile" })).toHaveLength(2);
     fireEvent.click(signOutButtons[0]!);
 
     await waitFor(() => {

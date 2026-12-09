@@ -37,6 +37,9 @@ function AccountAction({ className }: { className: string }) {
 
   return (
     <>
+      <Link className={className} href="/profile">
+        {t("profile")}
+      </Link>
       <button className={className} onClick={() => void handleSignOut()} type="button">
         {t("signOut")}
       </button>

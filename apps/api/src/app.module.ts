@@ -10,6 +10,7 @@ import { PrismaModule } from './database/prisma.module';
 import { DiagnosticsController } from './observability/diagnostics.controller';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 import { AuthModule } from './modules/auth/auth.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { AuthModule } from './modules/auth/auth.module';
     SentryModule.forRoot(),
     PrismaModule,
     AuthModule,
+    UsersModule,
   ],
   controllers: [AppController, HealthController, DiagnosticsController],
   providers: [
