@@ -26,6 +26,13 @@ enum UserStatus {
   suspended
 }
 
+enum AgentVerificationStatus {
+  none
+  pending
+  verified
+  rejected
+}
+
 enum AreaType {
   sector
   society
@@ -46,10 +53,26 @@ model User {
   updatedAt   DateTime     @updatedAt
   deletedAt   DateTime?
   deletionRequestedAt DateTime?
+  agentProfile AgentProfile?
 
   @@index([status])
   @@index([deletedAt])
   @@index([deletionRequestedAt])
+}
+
+model AgentProfile {
+  id                 String                  @id @default(uuid()) @db.Uuid
+  userId             String                  @unique @db.Uuid
+  agencyName         String?
+  bio                String?
+  areasServed        String[]                @default([])
+  verificationStatus AgentVerificationStatus @default(pending)
+  verifiedAt         DateTime?
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+  user               User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([verificationStatus])
 }
 
 model Area {

@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ChangeEvent } from "react";
 import { authenticatedFetch } from "@/lib/authenticated-fetch";
+import { getApiUrl } from "@/lib/api-url";
 import { getFirebaseAuth } from "@/lib/firebase";
 
 type UserProfile = {
@@ -19,12 +20,6 @@ type UserProfile = {
 };
 
 type ProfileErrorKey = "avatarFailed" | "deletionFailed" | "loadFailed" | "saveFailed";
-
-function getApiUrl(path: string): string {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
-  if (!baseUrl) throw new Error("The API URL is not configured");
-  return `${baseUrl.replace(/\/$/, "")}${path}`;
-}
 
 async function getProfileResponse(response: Response): Promise<UserProfile> {
   if (!response.ok) throw new Error("The profile request failed");
@@ -45,6 +40,7 @@ export function ProfileForm() {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<ProfileErrorKey | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const profileChanged = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -60,6 +56,7 @@ export function ProfileForm() {
           signal: controller.signal,
         });
         const nextProfile = await getProfileResponse(response);
+        if (profileChanged.current) return;
         setProfile(nextProfile);
         setName(nextProfile.name ?? "");
         setPhone(nextProfile.phone ?? "");
@@ -77,6 +74,7 @@ export function ProfileForm() {
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    profileChanged.current = true;
     setSaving(true);
     setError(null);
     setNotice(null);
@@ -103,6 +101,7 @@ export function ProfileForm() {
     event.currentTarget.value = "";
     if (!file) return;
 
+    profileChanged.current = true;
     setUploading(true);
     setError(null);
     setNotice(null);
@@ -126,6 +125,7 @@ export function ProfileForm() {
   async function requestDeletion() {
     if (!window.confirm(t("confirmDeletion"))) return;
 
+    profileChanged.current = true;
     setDeleting(true);
     setError(null);
     setNotice(null);
@@ -205,7 +205,10 @@ export function ProfileForm() {
             className="mt-2 min-h-12 w-full rounded-xl border border-line px-4 font-normal"
             id="profile-name"
             maxLength={100}
-            onChange={(event) => setName(event.target.value)}
+            onChange={(event) => {
+              profileChanged.current = true;
+              setName(event.target.value);
+            }}
             required
             value={name}
           />
@@ -227,7 +230,10 @@ export function ProfileForm() {
             autoComplete="tel"
             className="mt-2 min-h-12 w-full rounded-xl border border-line px-4 font-normal"
             id="profile-phone"
-            onChange={(event) => setPhone(event.target.value)}
+            onChange={(event) => {
+              profileChanged.current = true;
+              setPhone(event.target.value);
+            }}
             type="tel"
             value={phone}
           />
@@ -240,6 +246,7 @@ export function ProfileForm() {
             className="mt-2 min-h-12 w-full rounded-xl border border-line bg-white px-4 font-normal"
             id="profile-language"
             onChange={(event) => {
+              profileChanged.current = true;
               const nextLanguage = event.currentTarget.value;
               if (nextLanguage === "en" || nextLanguage === "ur") {
                 setLanguage(nextLanguage);

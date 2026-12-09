@@ -211,3 +211,11 @@ avatar URLs. Apply the profile schema migration with:
 ```bash
 pnpm --filter api prisma:deploy
 ```
+
+## Agent onboarding
+
+Signed-in users can submit or update a pending agent application at
+`/become-an-agent`. The API uses `GET /agents/me` and `POST /agents/apply`;
+the current Firebase user's ID is derived on the server, and submitting an
+application does not grant the `agent` role. Verification and role assignment
+are reserved for a later review workflow.

@@ -40,6 +40,9 @@ function AccountAction({ className }: { className: string }) {
       <Link className={className} href="/profile">
         {t("profile")}
       </Link>
+      <Link className={className} href="/become-an-agent">
+        {t("becomeAgent")}
+      </Link>
       <button className={className} onClick={() => void handleSignOut()} type="button">
         {t("signOut")}
       </button>

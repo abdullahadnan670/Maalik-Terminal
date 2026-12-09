@@ -27,6 +27,7 @@ const messages = {
     agents: "Agents",
     authStateFailed: "Sign-in status could not be checked",
     buy: "Buy",
+    becomeAgent: "Become an agent",
     menu: "Open navigation menu",
     postListing: "Post a listing",
     profile: "My profile",
@@ -62,6 +63,7 @@ describe("SiteHeader authentication action", () => {
       name: "Sign out",
     });
     expect(screen.getAllByRole("link", { name: "My profile" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "Become an agent" })).toHaveLength(2);
     fireEvent.click(signOutButtons[0]!);
 
     await waitFor(() => {

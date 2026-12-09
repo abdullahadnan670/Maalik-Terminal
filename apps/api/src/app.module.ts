@@ -11,6 +11,7 @@ import { DiagnosticsController } from './observability/diagnostics.controller';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
+import { AgentsModule } from './modules/agents/agents.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { UsersModule } from './modules/users/users.module';
     PrismaModule,
     AuthModule,
     UsersModule,
+    AgentsModule,
   ],
   controllers: [AppController, HealthController, DiagnosticsController],
   providers: [

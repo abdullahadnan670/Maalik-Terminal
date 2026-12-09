@@ -8,6 +8,7 @@
     "postListing": "Post a listing",
     "signIn": "Sign in",
     "profile": "My profile",
+    "becomeAgent": "Become an agent",
     "signOut": "Sign out",
     "signOutFailed": "You could not be signed out. Please try again.",
     "authStateFailed": "Your sign-in status could not be checked.",
@@ -73,6 +74,24 @@
     "deletionAlreadyRequested": "Your account deletion request is already pending.",
     "english": "English",
     "urdu": "Urdu"
+  },
+  "agentApplication": {
+    "title": "Become an agent",
+    "description": "Tell us about your agency and the areas you serve.",
+    "loading": "Loading your application...",
+    "loadFailed": "Your agent application could not be loaded. Please try again.",
+    "submitFailed": "Your application could not be submitted. Please try again.",
+    "agencyName": "Agency name (optional)",
+    "bio": "Professional introduction (optional)",
+    "areasServed": "Areas served",
+    "areasHint": "Enter area names separated by commas, such as F-6, Bahria Town.",
+    "submit": "Submit application",
+    "update": "Update application",
+    "submitting": "Submitting...",
+    "submitted": "Your application is pending review.",
+    "pending": "Your application is pending review. You can update it while it is being reviewed.",
+    "verified": "Your agent profile is verified.",
+    "rejected": "Your previous application was not approved. Update the details to apply again."
   },
   "language": { "english": "English", "urdu": "اردو" },
   "hero": {
