@@ -3,6 +3,7 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadBucketCommand,
+  HeadObjectCommand,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -19,6 +20,11 @@ type StorageConfiguration = {
   publicClient: S3Client;
   bucket: string;
   bucketReady: boolean;
+};
+
+export type StorageObjectMetadata = {
+  contentLength: number | undefined;
+  contentType: string | undefined;
 };
 
 @Injectable()
@@ -62,6 +68,55 @@ export class S3StorageService implements OnModuleDestroy {
     );
   }
 
+  async createPrivateUploadUrl(
+    key: string,
+    contentType: string,
+    contentLength: number,
+  ): Promise<string> {
+    const configuration = this.getStorageConfiguration();
+    const { client, publicClient, bucket } = configuration;
+    await this.ensureBucket(client, bucket);
+    return getSignedUrl(
+      publicClient,
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: key,
+        ContentType: contentType,
+        ContentLength: contentLength,
+      }),
+      { expiresIn: 300 },
+    );
+  }
+
+  async getPrivateObjectMetadata(
+    key: string,
+  ): Promise<StorageObjectMetadata | null> {
+    const { client, bucket } = this.getStorageConfiguration();
+    try {
+      const object = await client.send(
+        new HeadObjectCommand({ Bucket: bucket, Key: key }),
+      );
+      return {
+        contentLength: object.ContentLength,
+        contentType: object.ContentType,
+      };
+    } catch (error) {
+      if (isMissingObject(error)) return null;
+      throw error;
+    }
+  }
+
+  async getPrivateObject(key: string): Promise<Buffer> {
+    const { client, bucket } = this.getStorageConfiguration();
+    const object = await client.send(
+      new GetObjectCommand({ Bucket: bucket, Key: key }),
+    );
+    if (!object.Body) {
+      throw new ServiceUnavailableException('Stored object could not be read');
+    }
+    return Buffer.from(await object.Body.transformToByteArray());
+  }
+
   async deletePrivateObject(key: string): Promise<void> {
     const { client, bucket } = this.getStorageConfiguration();
     await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
@@ -101,19 +156,20 @@ export class S3StorageService implements OnModuleDestroy {
 
   private async ensureBucket(client: S3Client, bucket: string): Promise<void> {
     const configuration = this.getStorageConfiguration();
-    if (configuration.bucketReady) return;
-    try {
-      await client.send(new HeadBucketCommand({ Bucket: bucket }));
-      configuration.bucketReady = true;
-    } catch (error) {
-      if (!isMissingBucket(error)) throw error;
-
+    if (!configuration.bucketReady) {
       try {
-        await client.send(new CreateBucketCommand({ Bucket: bucket }));
+        await client.send(new HeadBucketCommand({ Bucket: bucket }));
         configuration.bucketReady = true;
-      } catch (createError) {
-        if (!isAlreadyOwnedBucket(createError)) throw createError;
-        configuration.bucketReady = true;
+      } catch (error) {
+        if (!isMissingBucket(error)) throw error;
+
+        try {
+          await client.send(new CreateBucketCommand({ Bucket: bucket }));
+          configuration.bucketReady = true;
+        } catch (createError) {
+          if (!isAlreadyOwnedBucket(createError)) throw createError;
+          configuration.bucketReady = true;
+        }
       }
     }
   }
@@ -126,6 +182,15 @@ function isMissingBucket(error: unknown): boolean {
 
 function isAlreadyOwnedBucket(error: unknown): boolean {
   return getErrorDetails(error).name === 'BucketAlreadyOwnedByYou';
+}
+
+function isMissingObject(error: unknown): boolean {
+  const details = getErrorDetails(error);
+  return (
+    details.name === 'NotFound' ||
+    details.name === 'NoSuchKey' ||
+    details.statusCode === 404
+  );
 }
 
 function getErrorDetails(error: unknown): {

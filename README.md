@@ -167,6 +167,23 @@ listing details and an active area are checked before the status changes from
 `draft` (or `rejected`) to `pending`. Users cannot set `active`; moderation and
 publication are handled in a later task.
 
+### Property image uploads
+
+Request a private upload URL with
+`POST /properties/:propertyId/media` and `{ "contentType": "image/jpeg",
+"sizeBytes": 12345, "order": 0 }`. Upload the raw file to the returned URL with
+the returned headers, then call
+`POST /properties/:propertyId/media/:mediaId/complete`. BullMQ processes the
+object in the API worker; poll `GET /properties/:propertyId/media` for its
+status and signed read URL. Only JPEG, PNG, and WebP files up to 10 MB are
+accepted, with at most 15 images per property. Processing validates image
+content, strips metadata, and stores resized WebP output in the private bucket.
+Use `PATCH /properties/:propertyId/media/order` with all media IDs in the
+desired order to rearrange images.
+Local MinIO receives browser upload origins from `CORS_ORIGINS`; configure the
+same allowed origin and `PUT`/`Content-Type` headers on a hosted S3-compatible
+bucket before using browser uploads there.
+
 ## Database setup
 
 After copying `.env.example` to `.env`, generate Prisma's client and apply migrations:

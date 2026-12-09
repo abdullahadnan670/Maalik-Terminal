@@ -1,4 +1,5 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { BullModule } from '@nestjs/bullmq';
 import { ConfigModule } from '@nestjs/config';
 import type { Prisma } from '@prisma/client';
 import { Test } from '@nestjs/testing';
@@ -68,6 +69,9 @@ describe('PropertiesController', () => {
     const moduleRef = await Test.createTestingModule({
       imports: [
         ConfigModule.forRoot({ isGlobal: true, ignoreEnvFile: true }),
+        BullModule.forRoot({
+          connection: { host: '127.0.0.1', port: 6379 },
+        }),
         AuthModule,
         PropertiesModule,
       ],

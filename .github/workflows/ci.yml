@@ -26,10 +26,20 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     env:
       NEXT_PUBLIC_API_URL: http://localhost:3001
       NEXT_PUBLIC_MAP_STYLE_URL: https://api.maptiler.com/maps/streets-v4/style.json
       DATABASE_URL: postgresql://maalik:maalik_dev_password@localhost:5433/maalik
+      REDIS_URL: redis://localhost:6379
     steps:
       - name: Checkout
         uses: actions/checkout@v4

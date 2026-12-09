@@ -25,7 +25,7 @@ export class EnvironmentVariables {
   DATABASE_URL =
     'postgresql://maalik:maalik_dev_password@localhost:5433/maalik';
 
-  @IsString()
+  @IsUrl({ protocols: ['redis', 'rediss'], require_tld: false })
   REDIS_URL = 'redis://localhost:6379';
 
   @IsInt()

@@ -21,6 +21,7 @@
 | P1-02 User profile      | Done (self-service profile, language, private avatar upload, deletion request, bilingual UI, tests passing)                                                     |
 | P1-03 Agent onboarding  | Done (authenticated application flow, pending verification status, bilingual UI, tests passing)                                                                 |
 | P1-04 Property CRUD     | Done (owner-scoped drafts, validation, review submission, pagination, soft deletion, tests passing)                                                             |
+| P1-05 Media upload      | Done (private presigned uploads, image validation and WebP processing, ordering, limits, tests passing)                                                         |
 
 ---
 
