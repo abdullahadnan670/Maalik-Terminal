@@ -110,6 +110,7 @@
     "saving": "Saving draft...",
     "saved": "Draft saved.",
     "submitted": "Your property has been submitted for review.",
+    "rejectionReason": "Previous review feedback:",
     "purpose": "Purpose",
     "type": "Property type",
     "choose": "Choose an option",

@@ -15,6 +15,7 @@ import { UsersModule } from './modules/users/users.module';
 import { AgentsModule } from './modules/agents/agents.module';
 import { PropertiesModule } from './modules/properties/properties.module';
 import { AreasModule } from './modules/areas/areas.module';
+import { ModerationModule } from './modules/moderation/moderation.module';
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { AreasModule } from './modules/areas/areas.module';
     AgentsModule,
     PropertiesModule,
     AreasModule,
+    ModerationModule,
   ],
   controllers: [AppController, HealthController, DiagnosticsController],
   providers: [

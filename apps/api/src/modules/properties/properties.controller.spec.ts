@@ -330,7 +330,10 @@ describe('PropertiesController', () => {
     expect(updateArgs?.where).toMatchObject({
       ownerUserId: authenticatedUser.id,
     });
-    expect(updateArgs?.data).toEqual({ status: 'pending' });
+    expect(updateArgs?.data).toEqual({
+      status: 'pending',
+      moderationReason: null,
+    });
   });
 
   it('does not submit a draft with incomplete listing details', async () => {

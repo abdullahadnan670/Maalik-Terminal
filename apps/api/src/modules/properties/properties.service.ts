@@ -27,6 +27,7 @@ const propertySelect = {
   amenities: true,
   address: true,
   status: true,
+  moderationReason: true,
   createdAt: true,
   updatedAt: true,
   area: {
@@ -217,7 +218,7 @@ export class PropertiesService {
         deletedAt: null,
         status: { in: [PropertyStatus.draft, PropertyStatus.rejected] },
       },
-      data: { status: PropertyStatus.pending },
+      data: { status: PropertyStatus.pending, moderationReason: null },
     });
     if (result.count === 0) {
       throw new ConflictException(

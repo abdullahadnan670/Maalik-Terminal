@@ -184,6 +184,16 @@ Local MinIO receives browser upload origins from `CORS_ORIGINS`; configure the
 same allowed origin and `PUT`/`Content-Type` headers on a hosted S3-compatible
 bucket before using browser uploads there.
 
+### Property moderation
+
+Users submit complete property drafts for review. Moderators and admins can
+review the authenticated, cursor-paginated queue at
+`GET /admin/moderation/properties`, then approve with
+`POST /admin/moderation/properties/:id/approve` or reject with
+`POST /admin/moderation/properties/:id/reject` and a reason. Decisions update
+the property and create an audit log record in the same database transaction;
+rejection feedback is available to the owner when reopening the draft.
+
 ### Creating a property listing
 
 Signed-in users can create or resume a draft at `/properties/new`. The

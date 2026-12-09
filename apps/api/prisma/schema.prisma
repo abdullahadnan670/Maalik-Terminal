@@ -90,6 +90,7 @@ model User {
   deletionRequestedAt DateTime?
   agentProfile        AgentProfile?
   properties          Property[]
+  auditLogs           AuditLog[]
 
   @@index([status])
   @@index([deletedAt])
@@ -130,38 +131,40 @@ model Area {
 }
 
 model Property {
-  id             String                               @id @default(uuid()) @db.Uuid
-  ownerUserId    String                               @db.Uuid
-  agentProfileId String?                              @db.Uuid
-  areaId         String?                              @db.Uuid
-  purpose        PropertyPurpose?
-  type           PropertyType?
-  title          String?                              @db.VarChar(120)
-  description    String?                              @db.Text
-  pricePkr       Int?
-  areaValue      Decimal?                             @db.Decimal(10, 2)
-  areaUnit       PropertyAreaUnit?
-  bedrooms       Int?
-  bathrooms      Int?
-  furnished      Boolean?
-  amenities      String[]                             @default([])
-  address        String?                              @db.VarChar(500)
-  location       Unsupported("geometry(Point,4326)")?
-  status         PropertyStatus                       @default(draft)
-  verifiedAt     DateTime?
-  featuredUntil  DateTime?
-  publishedAt    DateTime?
-  expiresAt      DateTime?
-  deletedAt      DateTime?
-  createdAt      DateTime                             @default(now())
-  updatedAt      DateTime                             @updatedAt
-  owner          User                                 @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
-  agentProfile   AgentProfile?                        @relation(fields: [agentProfileId], references: [id], onDelete: SetNull)
-  area           Area?                                @relation(fields: [areaId], references: [id], onDelete: SetNull)
-  media          PropertyMedia[]
+  id               String                               @id @default(uuid()) @db.Uuid
+  ownerUserId      String                               @db.Uuid
+  agentProfileId   String?                              @db.Uuid
+  areaId           String?                              @db.Uuid
+  purpose          PropertyPurpose?
+  type             PropertyType?
+  title            String?                              @db.VarChar(120)
+  description      String?                              @db.Text
+  pricePkr         Int?
+  areaValue        Decimal?                             @db.Decimal(10, 2)
+  areaUnit         PropertyAreaUnit?
+  bedrooms         Int?
+  bathrooms        Int?
+  furnished        Boolean?
+  amenities        String[]                             @default([])
+  address          String?                              @db.VarChar(500)
+  moderationReason String?                              @db.VarChar(500)
+  location         Unsupported("geometry(Point,4326)")?
+  status           PropertyStatus                       @default(draft)
+  verifiedAt       DateTime?
+  featuredUntil    DateTime?
+  publishedAt      DateTime?
+  expiresAt        DateTime?
+  deletedAt        DateTime?
+  createdAt        DateTime                             @default(now())
+  updatedAt        DateTime                             @updatedAt
+  owner            User                                 @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  agentProfile     AgentProfile?                        @relation(fields: [agentProfileId], references: [id], onDelete: SetNull)
+  area             Area?                                @relation(fields: [areaId], references: [id], onDelete: SetNull)
+  media            PropertyMedia[]
 
   @@index([ownerUserId, deletedAt, createdAt, id])
   @@index([status, purpose, type, pricePkr])
+  @@index([status, deletedAt, createdAt, id])
   @@index([areaId])
   @@index([location], type: Gist)
 }
@@ -183,4 +186,18 @@ model PropertyMedia {
 
   @@unique([propertyId, order])
   @@index([propertyId, status, order])
+}
+
+model AuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  actorUserId String   @db.Uuid
+  action      String   @db.VarChar(100)
+  entityType  String   @db.VarChar(100)
+  entityId    String   @db.Uuid
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  actor       User     @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([actorUserId, createdAt, id])
+  @@index([entityType, entityId, createdAt])
 }

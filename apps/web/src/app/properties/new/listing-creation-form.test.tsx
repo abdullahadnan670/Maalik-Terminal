@@ -121,4 +121,47 @@ describe("ListingCreationForm", () => {
       expect.objectContaining({ method: "PATCH" }),
     );
   });
+
+  it("shows a moderation rejection reason when reopening a rejected draft", async () => {
+    mocks.authenticatedFetch.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/properties/me?limit=20")) {
+        return response({
+          items: [{ id: "property-1", status: "rejected" }],
+        });
+      }
+      if (url.endsWith("/properties/property-1")) {
+        return response({
+          id: "property-1",
+          status: "rejected",
+          purpose: "sale",
+          type: "house",
+          title: "Family home",
+          description: "A spacious home near local services.",
+          pricePkr: 25000000,
+          areaValue: "10",
+          areaUnit: "marla",
+          bedrooms: 4,
+          bathrooms: 3,
+          furnished: false,
+          amenities: [],
+          address: null,
+          areaId: "area-1",
+          area: { name: "F-6", city: "Islamabad" },
+          moderationReason: "Please provide proof of ownership.",
+          latitude: null,
+          longitude: null,
+        });
+      }
+      return response({ items: [] });
+    });
+
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <ListingCreationForm />
+      </NextIntlClientProvider>,
+    );
+
+    expect(await screen.findByText("Please provide proof of ownership.")).toBeInTheDocument();
+  });
 });

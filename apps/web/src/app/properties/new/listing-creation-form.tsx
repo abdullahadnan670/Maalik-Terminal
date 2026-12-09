@@ -49,6 +49,7 @@ type PropertyDraft = {
   address: string | null;
   areaId: string | null;
   area: { name: string; city: string } | null;
+  moderationReason: string | null;
   latitude: number | null;
   longitude: number | null;
 };
@@ -175,6 +176,7 @@ export function ListingCreationForm() {
   const [saveStatus, setSaveStatus] = useState<SaveStatus>(null);
   const [error, setError] = useState<ListingErrorKey | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [moderationReason, setModerationReason] = useState<string | null>(null);
   const draftIdRef = useRef<string | null>(null);
   const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -217,6 +219,7 @@ export function ListingCreationForm() {
         setFields(toListingFields(property));
         setAreaId(property.areaId);
         setAreaQuery(property.area?.name ?? "");
+        setModerationReason(property.moderationReason);
         if (
           property.latitude !== null &&
           property.longitude !== null &&
@@ -437,6 +440,11 @@ export function ListingCreationForm() {
       {submitted && (
         <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800" role="status">
           {t("submitted")}
+        </p>
+      )}
+      {moderationReason && (
+        <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900" role="status">
+          <strong>{t("rejectionReason")}</strong> {moderationReason}
         </p>
       )}
 
