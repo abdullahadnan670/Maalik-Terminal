@@ -12,6 +12,7 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { AgentsModule } from './modules/agents/agents.module';
+import { PropertiesModule } from './modules/properties/properties.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { AgentsModule } from './modules/agents/agents.module';
     AuthModule,
     UsersModule,
     AgentsModule,
+    PropertiesModule,
   ],
   controllers: [AppController, HealthController, DiagnosticsController],
   providers: [

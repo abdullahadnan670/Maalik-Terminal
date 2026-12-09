@@ -153,6 +153,20 @@ The API defaults to <http://localhost:3001>.
 - Health: <http://localhost:3001/health>
 - Swagger: <http://localhost:3001/docs>
 
+### Property drafts API
+
+Property endpoints require a Firebase bearer token. `POST /properties` creates
+an owner-scoped draft and accepts partial details for autosave. Owners can
+retrieve or update only their own properties with `GET /properties/:id` and
+`PATCH /properties/:id`; `DELETE /properties/:id` soft-deletes the draft or
+listing. `GET /properties/me?limit=20&cursor=<id>` returns a cursor-paginated
+list of the current user's properties.
+
+Submit a complete draft for review with `POST /properties/:id/submit`. Required
+listing details and an active area are checked before the status changes from
+`draft` (or `rejected`) to `pending`. Users cannot set `active`; moderation and
+publication are handled in a later task.
+
 ## Database setup
 
 After copying `.env.example` to `.env`, generate Prisma's client and apply migrations:

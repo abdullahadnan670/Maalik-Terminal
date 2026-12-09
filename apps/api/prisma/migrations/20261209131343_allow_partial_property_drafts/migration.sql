@@ -1,0 +1,15 @@
+-- DropForeignKey
+ALTER TABLE "Property" DROP CONSTRAINT "Property_areaId_fkey";
+
+-- AlterTable
+ALTER TABLE "Property" ALTER COLUMN "areaId" DROP NOT NULL,
+ALTER COLUMN "purpose" DROP NOT NULL,
+ALTER COLUMN "type" DROP NOT NULL,
+ALTER COLUMN "title" DROP NOT NULL,
+ALTER COLUMN "description" DROP NOT NULL,
+ALTER COLUMN "pricePkr" DROP NOT NULL,
+ALTER COLUMN "areaValue" DROP NOT NULL,
+ALTER COLUMN "areaUnit" DROP NOT NULL;
+
+-- AddForeignKey
+ALTER TABLE "Property" ADD CONSTRAINT "Property_areaId_fkey" FOREIGN KEY ("areaId") REFERENCES "Area"("id") ON DELETE SET NULL ON UPDATE CASCADE;

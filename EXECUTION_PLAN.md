@@ -20,6 +20,7 @@
 | P1-01 Auth              | In progress (global auth hardening and tests implemented; local Google emulator/API session verified; live Firebase provider/domain settings remain unverified) |
 | P1-02 User profile      | Done (self-service profile, language, private avatar upload, deletion request, bilingual UI, tests passing)                                                     |
 | P1-03 Agent onboarding  | Done (authenticated application flow, pending verification status, bilingual UI, tests passing)                                                                 |
+| P1-04 Property CRUD     | Done (owner-scoped drafts, validation, review submission, pagination, soft deletion, tests passing)                                                             |
 
 ---
 
