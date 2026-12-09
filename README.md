@@ -184,6 +184,14 @@ Local MinIO receives browser upload origins from `CORS_ORIGINS`; configure the
 same allowed origin and `PUT`/`Content-Type` headers on a hosted S3-compatible
 bucket before using browser uploads there.
 
+### Creating a property listing
+
+Signed-in users can create or resume a draft at `/properties/new`. The
+multi-step form autosaves while editing, searches active Islamabad/Rawalpindi
+areas through `GET /areas`, and stores an optional map pin in the PostGIS
+property location. Selecting **Submit for review** sends the completed draft
+to moderation; it does not publish or activate the property.
+
 ## Database setup
 
 After copying `.env.example` to `.env`, generate Prisma's client and apply migrations:

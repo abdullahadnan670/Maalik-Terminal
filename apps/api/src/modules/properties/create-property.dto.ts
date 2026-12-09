@@ -30,61 +30,99 @@ function trimStrings(value: unknown): unknown {
 }
 
 export class CreatePropertyDto {
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsEnum(PropertyPurpose)
-  purpose?: PropertyPurpose;
+  purpose?: PropertyPurpose | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsEnum(PropertyType)
-  type?: PropertyType;
+  type?: PropertyType | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @Transform(({ value }) => trimString(value as unknown))
   @IsString()
   @Length(5, 120)
-  title?: string;
+  title?: string | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @Transform(({ value }) => trimString(value as unknown))
   @IsString()
   @Length(10, 5000)
-  description?: string;
+  description?: string | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsInt()
   @Min(1)
   @Max(2_000_000_000)
-  pricePkr?: number;
+  pricePkr?: number | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0.01)
   @Max(99_999_999.99)
-  areaValue?: number;
+  areaValue?: number | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsEnum(PropertyAreaUnit)
-  areaUnit?: PropertyAreaUnit;
+  areaUnit?: PropertyAreaUnit | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsUUID()
-  areaId?: string;
+  areaId?: string | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
+  @IsNumber({ maxDecimalPlaces: 7 })
+  @Min(-90)
+  @Max(90)
+  latitude?: number | null;
+
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
+  @IsNumber({ maxDecimalPlaces: 7 })
+  @Min(-180)
+  @Max(180)
+  longitude?: number | null;
+
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsInt()
   @Min(0)
   @Max(99)
-  bedrooms?: number;
+  bedrooms?: number | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsInt()
   @Min(0)
   @Max(99)
-  bathrooms?: number;
+  bathrooms?: number | null;
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @IsBoolean()
-  furnished?: boolean;
+  furnished?: boolean | null;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
   @Transform(({ value }) => trimStrings(value as unknown))
@@ -95,9 +133,11 @@ export class CreatePropertyDto {
   @Length(1, 60, { each: true })
   amenities?: string[];
 
-  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @ValidateIf(
+    (_object, value: unknown) => value !== undefined && value !== null,
+  )
   @Transform(({ value }) => trimString(value as unknown))
   @IsString()
   @MaxLength(500)
-  address?: string;
+  address?: string | null;
 }

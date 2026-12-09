@@ -96,9 +96,9 @@ export function SiteHeader() {
           <a className="rounded-lg px-1 py-2.5 text-ink hover:text-brand" href="/agents">
             {t("agents")}
           </a>
-          <a className="rounded-lg px-1 py-2.5 text-ink hover:text-brand" href="/post-listing">
+          <Link className="rounded-lg px-1 py-2.5 text-ink hover:text-brand" href="/properties/new">
             {t("postListing")}
-          </a>
+          </Link>
           <div className="mt-2 flex items-center gap-2 md:hidden">
             <LanguageSwitch compact />
             <AccountAction className="min-h-11 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white" />

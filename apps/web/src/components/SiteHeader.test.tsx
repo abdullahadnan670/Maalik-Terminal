@@ -62,6 +62,10 @@ describe("SiteHeader authentication action", () => {
     const signOutButtons = await screen.findAllByRole("button", {
       name: "Sign out",
     });
+    expect(screen.getByRole("link", { name: "Post a listing" })).toHaveAttribute(
+      "href",
+      "/properties/new",
+    );
     expect(screen.getAllByRole("link", { name: "My profile" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "Become an agent" })).toHaveLength(2);
     fireEvent.click(signOutButtons[0]!);

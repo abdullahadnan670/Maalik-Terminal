@@ -1,14 +1,30 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "../../messages/en.json";
 import { MapView } from "./MapView";
+
+const mocks = vi.hoisted(() => ({
+  clickHandler: null as null | ((event: { lngLat: { lng: number; lat: number } }) => void),
+}));
 
 vi.mock("maplibre-gl", () => ({
   Map: vi.fn(function MockMap() {
     return {
       remove: vi.fn(),
       addControl: vi.fn(),
+      on: vi.fn(
+        (_event: string, handler: (event: { lngLat: { lng: number; lat: number } }) => void) => {
+          mocks.clickHandler = handler;
+        },
+      ),
+    };
+  }),
+  Marker: vi.fn(function MockMarker() {
+    return {
+      setLngLat: vi.fn().mockReturnThis(),
+      addTo: vi.fn().mockReturnThis(),
+      remove: vi.fn(),
     };
   }),
   NavigationControl: vi.fn(function MockNavigationControl() {
@@ -22,6 +38,7 @@ vi.mock("maplibre-gl", () => ({
 describe("MapView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.clickHandler = null;
   });
 
   it("renders an interactive map region", () => {
@@ -49,5 +66,25 @@ describe("MapView", () => {
     expect(
       screen.getByText("Map is unavailable. Configure NEXT_PUBLIC_MAP_STYLE_URL."),
     ).toBeInTheDocument();
+  });
+
+  it("reports selected coordinates for the listing pin picker", async () => {
+    process.env.NEXT_PUBLIC_MAP_STYLE_URL =
+      "https://api.maptiler.com/maps/streets-v2/style.json?key=test";
+    const onLocationChange = vi.fn();
+
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <MapView onLocationChange={onLocationChange} />
+      </NextIntlClientProvider>,
+    );
+
+    await waitFor(() => expect(mocks.clickHandler).toBeTypeOf("function"));
+    mocks.clickHandler?.({ lngLat: { lng: 73.0479, lat: 33.6844 } });
+
+    expect(onLocationChange).toHaveBeenCalledWith({
+      longitude: 73.0479,
+      latitude: 33.6844,
+    });
   });
 });

@@ -63,6 +63,12 @@ describe('PropertiesController', () => {
         [Prisma.PropertyUpdateManyArgs]
       >(),
     },
+    $executeRaw: jest.fn<
+      Promise<number>,
+      [TemplateStringsArray, ...unknown[]]
+    >(),
+    $queryRaw: jest.fn(),
+    $transaction: jest.fn(),
   };
 
   beforeAll(async () => {
@@ -106,6 +112,12 @@ describe('PropertiesController', () => {
     prisma.property.findFirst.mockResolvedValue(property);
     prisma.property.findMany.mockResolvedValue([]);
     prisma.property.updateMany.mockResolvedValue({ count: 1 });
+    prisma.$executeRaw.mockResolvedValue(1);
+    prisma.$queryRaw.mockResolvedValue([{ latitude: null, longitude: null }]);
+    prisma.$transaction.mockImplementation(
+      (callback: (transaction: typeof prisma) => Promise<unknown>) =>
+        callback(prisma),
+    );
   });
 
   afterAll(async () => {
@@ -155,6 +167,35 @@ describe('PropertiesController', () => {
     });
   });
 
+  it('stores the map pin as a parameterized PostGIS point', async () => {
+    await request(app.getHttpServer())
+      .post('/properties')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ latitude: 33.6844, longitude: 73.0479 })
+      .expect(201);
+
+    expect(prisma.$executeRaw).toHaveBeenCalled();
+    expect(prisma.$queryRaw).toHaveBeenCalled();
+    expect(prisma.$executeRaw.mock.calls[0]?.slice(1)).toEqual([
+      73.0479,
+      33.6844,
+      property.id,
+    ]);
+  });
+
+  it('lets autosave clear incomplete draft fields and an optional map pin', async () => {
+    await request(app.getHttpServer())
+      .patch('/properties/00000000-0000-4000-8000-000000000001')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ title: null, latitude: null, longitude: null })
+      .expect(200);
+
+    expect(prisma.property.updateMany.mock.calls[0]?.[0]?.data).toMatchObject({
+      title: null,
+    });
+    expect(prisma.$executeRaw).toHaveBeenCalled();
+  });
+
   it('rejects invalid fields and client-controlled ownership or status', async () => {
     const body = {
       purpose: 'sale',
@@ -188,7 +229,17 @@ describe('PropertiesController', () => {
     await request(app.getHttpServer())
       .patch('/properties/00000000-0000-4000-8000-000000000001')
       .set('Authorization', 'Bearer valid-token')
-      .send({ title: null })
+      .send({ title: 12 })
+      .expect(400);
+
+    expect(prisma.property.create).not.toHaveBeenCalled();
+  });
+
+  it('requires latitude and longitude to be supplied together', async () => {
+    await request(app.getHttpServer())
+      .post('/properties')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ latitude: 33.6844 })
       .expect(400);
 
     expect(prisma.property.create).not.toHaveBeenCalled();

@@ -14,6 +14,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { AgentsModule } from './modules/agents/agents.module';
 import { PropertiesModule } from './modules/properties/properties.module';
+import { AreasModule } from './modules/areas/areas.module';
 
 @Module({
   imports: [
@@ -45,6 +46,7 @@ import { PropertiesModule } from './modules/properties/properties.module';
     UsersModule,
     AgentsModule,
     PropertiesModule,
+    AreasModule,
   ],
   controllers: [AppController, HealthController, DiagnosticsController],
   providers: [

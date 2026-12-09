@@ -224,7 +224,7 @@ export default function Home() {
               title={join("agentTitle")}
               description={join("agentDescription")}
               linkLabel={join("agentLink")}
-              href="/post-listing"
+              href="/properties/new"
               tone="dark"
             />
             <JoinCard

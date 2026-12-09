@@ -2,10 +2,17 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { AttributionControl, Map, NavigationControl } from "maplibre-gl";
+import { AttributionControl, Map, Marker, NavigationControl } from "maplibre-gl";
+
+export type MapLocation = {
+  latitude: number;
+  longitude: number;
+};
 
 type MapViewProps = {
   className?: string;
+  onLocationChange?: (location: MapLocation) => void;
+  selectedLocation?: MapLocation | null;
   longitude?: number;
   latitude?: number;
   zoom?: number;
@@ -13,6 +20,8 @@ type MapViewProps = {
 
 export function MapView({
   className = "",
+  onLocationChange,
+  selectedLocation = null,
   longitude = 73.0479,
   latitude = 33.6844,
   zoom = 11,
@@ -20,8 +29,14 @@ export function MapView({
   const t = useTranslations("base");
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
+  const markerRef = useRef<Marker | null>(null);
+  const onLocationChangeRef = useRef(onLocationChange);
   const styleUrl = process.env.NEXT_PUBLIC_MAP_STYLE_URL;
   const missingStyle = !styleUrl || styleUrl.includes("YOUR_MAPTILER_KEY");
+
+  useEffect(() => {
+    onLocationChangeRef.current = onLocationChange;
+  }, [onLocationChange]);
 
   useEffect(() => {
     if (missingStyle || !styleUrl) return;
@@ -45,12 +60,36 @@ export function MapView({
       }),
       "bottom-right",
     );
+    map.on("click", (event) => {
+      const location = {
+        longitude: event.lngLat.lng,
+        latitude: event.lngLat.lat,
+      };
+      markerRef.current ??= new Marker();
+      markerRef.current.setLngLat([location.longitude, location.latitude]).addTo(map);
+      onLocationChangeRef.current?.(location);
+    });
 
     return () => {
+      markerRef.current?.remove();
+      markerRef.current = null;
       map.remove();
       mapRef.current = null;
     };
   }, [latitude, longitude, missingStyle, styleUrl, zoom]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!selectedLocation) {
+      markerRef.current?.remove();
+      markerRef.current = null;
+      return;
+    }
+
+    markerRef.current ??= new Marker();
+    markerRef.current.setLngLat([selectedLocation.longitude, selectedLocation.latitude]).addTo(map);
+  }, [selectedLocation]);
 
   return (
     <div
