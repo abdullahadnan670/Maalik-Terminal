@@ -165,6 +165,10 @@ model Property {
   @@index([ownerUserId, deletedAt, createdAt, id])
   @@index([status, purpose, type, pricePkr])
   @@index([status, deletedAt, createdAt, id])
+  @@index([status, deletedAt, purpose, type, pricePkr])
+  @@index([status, deletedAt, pricePkr, id])
+  @@index([status, deletedAt, bedrooms, bathrooms, furnished])
+  @@index([amenities], type: Gin, map: "Property_amenities_gin_idx")
   @@index([areaId])
   @@index([location], type: Gist)
 }

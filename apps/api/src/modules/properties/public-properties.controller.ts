@@ -13,6 +13,7 @@ import { Throttle } from '@nestjs/throttler';
 import { Public } from '../auth/auth.decorators';
 import { ListPropertiesQueryDto } from './list-properties-query.dto';
 import { PublicPropertiesService } from './public-properties.service';
+import { SearchPropertiesQueryDto } from './search-properties-query.dto';
 
 @Controller('properties/public')
 @Public()
@@ -24,6 +25,13 @@ export class PublicPropertiesController {
   @ApiOkResponse({ description: 'Lists active property URLs for the sitemap' })
   listForSitemap(@Query() query: ListPropertiesQueryDto) {
     return this.properties.listForSitemap(query);
+  }
+
+  @Get('search')
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @ApiOkResponse({ description: 'Searches published properties with filters' })
+  searchPublished(@Query() query: SearchPropertiesQueryDto) {
+    return this.properties.searchPublished(query);
   }
 
   @Get(':id')

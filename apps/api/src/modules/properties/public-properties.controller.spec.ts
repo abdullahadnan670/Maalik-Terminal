@@ -139,6 +139,67 @@ describe('PublicPropertiesController', () => {
     });
   });
 
+  it('searches published listings with validated filters and returns the cover URL', async () => {
+    prisma.$queryRaw.mockResolvedValueOnce([{ id: propertyId }]);
+    prisma.property.findMany.mockResolvedValueOnce([property]);
+    const result = await request(app.getHttpServer())
+      .get(
+        '/properties/public/search?purpose=sale&area=F-6&minPrice=10000000&maxPrice=50000000&minBedrooms=3&furnished=false&amenities=parking&sort=price_asc&limit=1',
+      )
+      .expect(200);
+    const body = result.body as {
+      items: Array<{ id: string; coverUrl: string; media?: unknown }>;
+      nextCursor: string | null;
+    };
+
+    expect(body.items).toHaveLength(1);
+    expect(body.items[0]).toMatchObject({
+      id: propertyId,
+      coverUrl: 'https://storage/signed-image',
+    });
+    expect(body.items[0]).not.toHaveProperty('media');
+    expect(body.nextCursor).toBeNull();
+    expect(prisma.property.findMany.mock.calls[0]?.[0]).toMatchObject({
+      where: { id: { in: [propertyId] } },
+    });
+  });
+
+  it('rejects unknown and out-of-range search filters', async () => {
+    await request(app.getHttpServer())
+      .get('/properties/public/search?unsupported=true')
+      .expect(400);
+    await request(app.getHttpServer())
+      .get('/properties/public/search?limit=51')
+      .expect(400);
+    await request(app.getHttpServer())
+      .get('/properties/public/search?minPrice=500&maxPrice=100')
+      .expect(400);
+    await request(app.getHttpServer())
+      .get('/properties/public/search?minLatitude=33')
+      .expect(400);
+  });
+
+  it('uses the matching cursor and sort when loading the next search page', async () => {
+    prisma.$queryRaw
+      .mockResolvedValueOnce([
+        {
+          id: propertyId,
+          createdAt: property.createdAt,
+          pricePkr: property.pricePkr,
+        },
+      ])
+      .mockResolvedValueOnce([{ id: propertyId }]);
+    prisma.property.findMany.mockResolvedValueOnce([property]);
+
+    await request(app.getHttpServer())
+      .get(
+        `/properties/public/search?cursor=${propertyId}&sort=price_asc&limit=1`,
+      )
+      .expect(200);
+
+    expect(prisma.$queryRaw).toHaveBeenCalledTimes(2);
+  });
+
   it('reveals owner phone only through the dedicated public contact action', async () => {
     prisma.property.findFirst.mockResolvedValue({
       owner: { phone: '+923001234567' },

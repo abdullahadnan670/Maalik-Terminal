@@ -203,6 +203,13 @@ URLs; owner phone numbers are omitted until the rate-limited
 is server-rendered, emits property metadata and structured data, and includes
 published detail routes in its sitemap.
 
+Published listings can be searched through the rate-limited
+`GET /properties/public/search` endpoint. It supports purpose, type, area,
+price range, minimum bedrooms/bathrooms, furnished state, amenities, sort
+(`newest`, `price_asc`, or `price_desc`), cursor pagination, and optional
+PostGIS map bounds (`minLatitude`, `maxLatitude`, `minLongitude`,
+`maxLongitude`). Pages are limited to 50 results.
+
 ### Creating a property listing
 
 Signed-in users can create or resume a draft at `/properties/new`. The

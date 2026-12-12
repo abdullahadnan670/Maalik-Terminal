@@ -1,8 +1,16 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PropertyMediaStatus, PropertyStatus, Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { S3StorageService } from '../storage/storage.service';
 import { ListPropertiesQueryDto } from './list-properties-query.dto';
+import {
+  PropertySearchSort,
+  SearchPropertiesQueryDto,
+} from './search-properties-query.dto';
 
 const publicPropertySelect = {
   id: true,
@@ -46,6 +54,28 @@ const publicPropertySelect = {
   },
 } satisfies Prisma.PropertySelect;
 
+const searchPropertySelect = {
+  id: true,
+  purpose: true,
+  type: true,
+  title: true,
+  pricePkr: true,
+  areaValue: true,
+  areaUnit: true,
+  bedrooms: true,
+  bathrooms: true,
+  furnished: true,
+  amenities: true,
+  verifiedAt: true,
+  area: { select: { name: true, city: true } },
+  media: {
+    where: { status: PropertyMediaStatus.ready },
+    orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
+    take: 1,
+    select: { storageKey: true },
+  },
+} satisfies Prisma.PropertySelect;
+
 @Injectable()
 export class PublicPropertiesService {
   constructor(
@@ -79,6 +109,153 @@ export class PublicPropertiesService {
     return {
       items,
       nextCursor: hasMore ? (items.at(-1)?.id ?? null) : null,
+    };
+  }
+
+  async searchPublished(query: SearchPropertiesQueryDto) {
+    validateSearchQuery(query);
+    const take = query.limit ?? 20;
+    const whereParts: Prisma.Sql[] = [
+      Prisma.sql`p."status" = 'active'::"PropertyStatus"`,
+      Prisma.sql`p."deletedAt" IS NULL`,
+      Prisma.sql`p."pricePkr" IS NOT NULL`,
+    ];
+    const areaJoin = query.area
+      ? Prisma.sql`LEFT JOIN "Area" a ON a."id" = p."areaId"`
+      : Prisma.empty;
+
+    if (query.purpose) {
+      whereParts.push(
+        Prisma.sql`p."purpose" = ${query.purpose}::"PropertyPurpose"`,
+      );
+    }
+    if (query.type) {
+      whereParts.push(Prisma.sql`p."type" = ${query.type}::"PropertyType"`);
+    }
+    if (query.area) {
+      const areaSlug = query.area.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      whereParts.push(
+        Prisma.sql`(
+          a."slug" = ${areaSlug}
+          OR a."name" ILIKE ${`%${query.area}%`}
+        )`,
+      );
+    }
+    if (query.minPrice !== undefined) {
+      whereParts.push(Prisma.sql`p."pricePkr" >= ${query.minPrice}`);
+    }
+    if (query.maxPrice !== undefined) {
+      whereParts.push(Prisma.sql`p."pricePkr" <= ${query.maxPrice}`);
+    }
+    if (query.minBedrooms !== undefined) {
+      whereParts.push(Prisma.sql`p."bedrooms" >= ${query.minBedrooms}`);
+    }
+    if (query.minBathrooms !== undefined) {
+      whereParts.push(Prisma.sql`p."bathrooms" >= ${query.minBathrooms}`);
+    }
+    if (query.furnished !== undefined) {
+      whereParts.push(Prisma.sql`p."furnished" = ${query.furnished}`);
+    }
+    if (query.amenities?.length) {
+      whereParts.push(Prisma.sql`p."amenities" @> ${query.amenities}::text[]`);
+    }
+    if (
+      query.minLatitude !== undefined &&
+      query.maxLatitude !== undefined &&
+      query.minLongitude !== undefined &&
+      query.maxLongitude !== undefined
+    ) {
+      whereParts.push(Prisma.sql`
+        p."location" && ST_MakeEnvelope(
+          ${query.minLongitude}::double precision,
+          ${query.minLatitude}::double precision,
+          ${query.maxLongitude}::double precision,
+          ${query.maxLatitude}::double precision,
+          4326
+        )
+        AND ST_Intersects(
+          p."location",
+          ST_MakeEnvelope(
+            ${query.minLongitude}::double precision,
+            ${query.minLatitude}::double precision,
+            ${query.maxLongitude}::double precision,
+            ${query.maxLatitude}::double precision,
+            4326
+          )
+        )
+      `);
+    }
+
+    const where = Prisma.join(whereParts, ' AND ');
+    const sort = query.sort ?? PropertySearchSort.newest;
+    let cursorCondition = Prisma.empty;
+    if (query.cursor) {
+      const [cursor] = await this.prisma.$queryRaw<
+        { id: string; createdAt: Date; pricePkr: number }[]
+      >(Prisma.sql`
+        SELECT p."id", p."createdAt", p."pricePkr"
+        FROM "Property" p
+        ${areaJoin}
+        WHERE ${where} AND p."id" = ${query.cursor}::uuid
+        LIMIT 1
+      `);
+      if (!cursor) throw new BadRequestException('Invalid search cursor');
+
+      cursorCondition =
+        sort === PropertySearchSort.priceAsc
+          ? Prisma.sql`AND (p."pricePkr", p."id") > (${cursor.pricePkr}, ${cursor.id}::uuid)`
+          : sort === PropertySearchSort.priceDesc
+            ? Prisma.sql`AND (p."pricePkr", p."id") < (${cursor.pricePkr}, ${cursor.id}::uuid)`
+            : Prisma.sql`AND (p."createdAt", p."id") < (${cursor.createdAt}, ${cursor.id}::uuid)`;
+    }
+
+    const orderBy =
+      sort === PropertySearchSort.priceAsc
+        ? Prisma.sql`p."pricePkr" ASC, p."id" ASC`
+        : sort === PropertySearchSort.priceDesc
+          ? Prisma.sql`p."pricePkr" DESC, p."id" DESC`
+          : Prisma.sql`p."createdAt" DESC, p."id" DESC`;
+
+    const matchingIds = await this.prisma.$queryRaw<{ id: string }[]>(
+      Prisma.sql`
+        SELECT p."id"
+        FROM "Property" p
+        ${areaJoin}
+        WHERE ${where} ${cursorCondition}
+        ORDER BY ${orderBy}
+        LIMIT ${take + 1}
+      `,
+    );
+    const hasMore = matchingIds.length > take;
+    const pageIds = matchingIds.slice(0, take).map(({ id }) => id);
+    const properties = pageIds.length
+      ? await this.prisma.property.findMany({
+          where: { id: { in: pageIds } },
+          select: searchPropertySelect,
+        })
+      : [];
+    const propertyById = new Map(
+      properties.map((property) => [property.id, property]),
+    );
+    const resolvedItems = await Promise.all(
+      pageIds.map(async (id) => {
+        const property = propertyById.get(id);
+        if (!property) return null;
+        const { media, ...listing } = property;
+        const cover = media[0];
+        return {
+          ...listing,
+          coverUrl: cover?.storageKey
+            ? await this.storage.getPrivateObjectUrl(cover.storageKey)
+            : null,
+        };
+      }),
+    );
+    const items = resolvedItems.filter((item) => item !== null);
+
+    return {
+      items,
+      nextCursor: hasMore ? (pageIds.at(-1) ?? null) : null,
     };
   }
 
@@ -134,5 +311,44 @@ export class PublicPropertiesService {
     const phone = property?.owner.phone;
     if (!phone) throw new NotFoundException('Contact is not available');
     return { phone };
+  }
+}
+
+function validateSearchQuery(query: SearchPropertiesQueryDto): void {
+  if (
+    query.minPrice !== undefined &&
+    query.maxPrice !== undefined &&
+    query.minPrice > query.maxPrice
+  ) {
+    throw new BadRequestException('Minimum price cannot exceed maximum price');
+  }
+
+  const bounds = [
+    query.minLatitude,
+    query.maxLatitude,
+    query.minLongitude,
+    query.maxLongitude,
+  ];
+  const suppliedBounds = bounds.filter((value) => value !== undefined).length;
+  if (suppliedBounds !== 0 && suppliedBounds !== bounds.length) {
+    throw new BadRequestException('All map bounds must be provided together');
+  }
+  if (
+    query.minLatitude !== undefined &&
+    query.maxLatitude !== undefined &&
+    query.minLatitude >= query.maxLatitude
+  ) {
+    throw new BadRequestException(
+      'Minimum latitude must be below maximum latitude',
+    );
+  }
+  if (
+    query.minLongitude !== undefined &&
+    query.maxLongitude !== undefined &&
+    query.minLongitude >= query.maxLongitude
+  ) {
+    throw new BadRequestException(
+      'Minimum longitude must be below maximum longitude',
+    );
   }
 }
