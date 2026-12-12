@@ -26,6 +26,7 @@
 | P1-07 Moderation queue  | Done (role-protected review queue, transactional approve/reject with audit records, owner-visible rejection feedback, tests passing)                     |
 | P1-08 Listing details   | Done (SSR detail page, gallery, map, agent/contact actions, SEO, structured data, and sitemap; chat continues in P1-12)                                  |
 | P1-09 Search API        | Done (validated filters, stable cursor, PostGIS bounds, indexes applied; 10k-fixture p95 49 ms and EXPLAIN uses the GiST index)                          |
+| P1-10 Search UI         | Done (API-backed list/map, URL-synced filters, pagination, loading/error/empty states, bilingual; tests passing)                                         |
 
 ---
 

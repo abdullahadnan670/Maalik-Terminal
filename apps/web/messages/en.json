@@ -211,6 +211,36 @@
     "sector": "Sector",
     "search": "Search"
   },
+  "searchResults": {
+    "title": "Property results",
+    "resultCount": "{count, plural, =0 {No properties} one {# property} other {# properties}}",
+    "showFilters": "Filters",
+    "hideFilters": "Hide filters",
+    "applyFilters": "Apply filters",
+    "minPrice": "Minimum price (PKR)",
+    "maxPrice": "Maximum price (PKR)",
+    "minBedrooms": "Minimum bedrooms",
+    "minBathrooms": "Minimum bathrooms",
+    "furnished": "Furnished",
+    "any": "Any",
+    "yes": "Yes",
+    "no": "No",
+    "amenities": "Amenities",
+    "amenitiesPlaceholder": "Separate amenities with commas",
+    "sort": "Sort by",
+    "newest": "Newest",
+    "lowestPrice": "Lowest price",
+    "highestPrice": "Highest price",
+    "loading": "Loading property results",
+    "loadingMore": "Loading more...",
+    "loadMore": "Load more properties",
+    "loadMoreFailed": "More properties could not be loaded. Try again.",
+    "emptyTitle": "No properties match these filters",
+    "emptyDescription": "Change or clear some filters to see more listings.",
+    "loadFailed": "Property results could not be loaded.",
+    "retry": "Try again",
+    "servicesUnavailable": "Service search will be available in a later phase."
+  },
   "services": {
     "title": "Settling in? We handle the rest.",
     "subtitle": "Book verified professionals without leaving the app.",
@@ -242,6 +272,7 @@
     "empty": "No featured verified listings are available yet.",
     "error": "Listings could not be loaded.",
     "coverPlaceholder": "Listing photo",
+    "perMonth": "/ month",
     "beds": "beds",
     "baths": "baths"
   },
@@ -299,7 +330,7 @@
     "sentryTestDescription": "This route sends a test error only outside production.",
     "sentryTestAction": "Send test error",
     "searchFallbackTitle": "Search",
-    "searchFallbackDescription": "Search results will be available in the search phase.",
+    "searchFallbackDescription": "Explore available properties and refine your results with filters.",
     "searchFilters": "Selected filters"
   }
 }

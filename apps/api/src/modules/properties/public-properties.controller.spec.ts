@@ -140,7 +140,9 @@ describe('PublicPropertiesController', () => {
   });
 
   it('searches published listings with validated filters and returns the cover URL', async () => {
-    prisma.$queryRaw.mockResolvedValueOnce([{ id: propertyId }]);
+    prisma.$queryRaw.mockResolvedValueOnce([
+      { id: propertyId, latitude: 33.7316, longitude: 73.0769 },
+    ]);
     prisma.property.findMany.mockResolvedValueOnce([property]);
     const result = await request(app.getHttpServer())
       .get(
@@ -148,7 +150,13 @@ describe('PublicPropertiesController', () => {
       )
       .expect(200);
     const body = result.body as {
-      items: Array<{ id: string; coverUrl: string; media?: unknown }>;
+      items: Array<{
+        id: string;
+        coverUrl: string;
+        media?: unknown;
+        latitude: number | null;
+        longitude: number | null;
+      }>;
       nextCursor: string | null;
     };
 
@@ -156,6 +164,8 @@ describe('PublicPropertiesController', () => {
     expect(body.items[0]).toMatchObject({
       id: propertyId,
       coverUrl: 'https://storage/signed-image',
+      latitude: 33.7316,
+      longitude: 73.0769,
     });
     expect(body.items[0]).not.toHaveProperty('media');
     expect(body.nextCursor).toBeNull();

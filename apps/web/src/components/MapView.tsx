@@ -9,8 +9,17 @@ export type MapLocation = {
   longitude: number;
 };
 
+export type MapBounds = {
+  minLatitude: number;
+  maxLatitude: number;
+  minLongitude: number;
+  maxLongitude: number;
+};
+
 type MapViewProps = {
   className?: string;
+  locations?: MapLocation[];
+  onBoundsChange?: (bounds: MapBounds) => void;
   onLocationChange?: (location: MapLocation) => void;
   selectedLocation?: MapLocation | null;
   longitude?: number;
@@ -20,6 +29,8 @@ type MapViewProps = {
 
 export function MapView({
   className = "",
+  locations = [],
+  onBoundsChange,
   onLocationChange,
   selectedLocation = null,
   longitude = 73.0479,
@@ -30,13 +41,26 @@ export function MapView({
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
   const markerRef = useRef<Marker | null>(null);
+  const listingMarkersRef = useRef<Marker[]>([]);
+  const locationsRef = useRef(locations);
+  const syncListingMarkersRef = useRef<() => void>(() => {});
   const onLocationChangeRef = useRef(onLocationChange);
+  const onBoundsChangeRef = useRef(onBoundsChange);
   const styleUrl = process.env.NEXT_PUBLIC_MAP_STYLE_URL;
   const missingStyle = !styleUrl || styleUrl.includes("YOUR_MAPTILER_KEY");
 
   useEffect(() => {
     onLocationChangeRef.current = onLocationChange;
   }, [onLocationChange]);
+
+  useEffect(() => {
+    onBoundsChangeRef.current = onBoundsChange;
+  }, [onBoundsChange]);
+
+  useEffect(() => {
+    locationsRef.current = locations;
+    syncListingMarkersRef.current();
+  }, [locations]);
 
   useEffect(() => {
     if (missingStyle || !styleUrl) return;
@@ -60,6 +84,31 @@ export function MapView({
       }),
       "bottom-right",
     );
+    const syncListingMarkers = () => {
+      if (!map.isStyleLoaded()) return;
+      listingMarkersRef.current.forEach((marker) => marker.remove());
+      listingMarkersRef.current = locationsRef.current.map((location) =>
+        new Marker({ color: "#b42318" })
+          .setLngLat([location.longitude, location.latitude])
+          .addTo(map),
+      );
+    };
+    syncListingMarkersRef.current = syncListingMarkers;
+    map.on("load", syncListingMarkers);
+    let mapLoaded = false;
+    map.on("load", () => {
+      mapLoaded = true;
+    });
+    map.on("moveend", () => {
+      if (!mapLoaded) return;
+      const bounds = map.getBounds();
+      onBoundsChangeRef.current?.({
+        minLatitude: bounds.getSouth(),
+        maxLatitude: bounds.getNorth(),
+        minLongitude: bounds.getWest(),
+        maxLongitude: bounds.getEast(),
+      });
+    });
     map.on("click", (event) => {
       const location = {
         longitude: event.lngLat.lng,
@@ -71,8 +120,11 @@ export function MapView({
     });
 
     return () => {
+      listingMarkersRef.current.forEach((marker) => marker.remove());
+      listingMarkersRef.current = [];
       markerRef.current?.remove();
       markerRef.current = null;
+      syncListingMarkersRef.current = () => {};
       map.remove();
       mapRef.current = null;
     };

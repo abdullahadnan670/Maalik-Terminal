@@ -119,6 +119,9 @@ export class PublicPropertiesService {
       Prisma.sql`p."status" = 'active'::"PropertyStatus"`,
       Prisma.sql`p."deletedAt" IS NULL`,
       Prisma.sql`p."pricePkr" IS NOT NULL`,
+      Prisma.sql`p."purpose" IS NOT NULL`,
+      Prisma.sql`p."type" IS NOT NULL`,
+      Prisma.sql`p."title" IS NOT NULL`,
     ];
     const areaJoin = query.area
       ? Prisma.sql`LEFT JOIN "Area" a ON a."id" = p."areaId"`
@@ -216,9 +219,13 @@ export class PublicPropertiesService {
           ? Prisma.sql`p."pricePkr" DESC, p."id" DESC`
           : Prisma.sql`p."createdAt" DESC, p."id" DESC`;
 
-    const matchingIds = await this.prisma.$queryRaw<{ id: string }[]>(
+    const matchingIds = await this.prisma.$queryRaw<
+      { id: string; latitude: number | null; longitude: number | null }[]
+    >(
       Prisma.sql`
-        SELECT p."id"
+        SELECT p."id",
+               ST_Y(p."location")::float8 AS "latitude",
+               ST_X(p."location")::float8 AS "longitude"
         FROM "Property" p
         ${areaJoin}
         WHERE ${where} ${cursorCondition}
@@ -237,14 +244,23 @@ export class PublicPropertiesService {
     const propertyById = new Map(
       properties.map((property) => [property.id, property]),
     );
+    const locationById = new Map(
+      matchingIds.map(({ id, latitude, longitude }) => [
+        id,
+        { latitude, longitude },
+      ]),
+    );
     const resolvedItems = await Promise.all(
       pageIds.map(async (id) => {
         const property = propertyById.get(id);
         if (!property) return null;
         const { media, ...listing } = property;
         const cover = media[0];
+        const location = locationById.get(id);
         return {
           ...listing,
+          latitude: location?.latitude ?? null,
+          longitude: location?.longitude ?? null,
           coverUrl: cover?.storageKey
             ? await this.storage.getPrivateObjectUrl(cover.storageKey)
             : null,

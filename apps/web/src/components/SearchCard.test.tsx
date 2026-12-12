@@ -8,6 +8,7 @@ const push = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push }),
+  useSearchParams: () => new URLSearchParams(""),
 }));
 
 describe("SearchCard", () => {
@@ -24,7 +25,7 @@ describe("SearchCard", () => {
     fireEvent.change(screen.getByLabelText("Type"), { target: { value: "house" } });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
-    expect(push).toHaveBeenCalledWith("/search?purpose=sale&sector=F-11&type=house");
+    expect(push).toHaveBeenCalledWith("/search?purpose=sale&area=F-11&type=house");
   });
 
   it("builds a services search URL", () => {

@@ -5,14 +5,11 @@ import { useTranslations } from "next-intl";
 import { SearchCard } from "@/components/SearchCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { MapView } from "@/components/MapView";
+import { SearchResults } from "./search-results";
 
 export default function SearchPage() {
   const t = useTranslations("base");
-  const searchParams = useSearchParams();
-  const selectedFilters = Array.from(searchParams.entries())
-    .map(([key, value]) => `${key}: ${value}`)
-    .join(" · ");
+  const queryString = useSearchParams().toString();
 
   return (
     <>
@@ -24,14 +21,8 @@ export default function SearchPage() {
           </h1>
           <p className="text-body">{t("searchFallbackDescription")}</p>
         </div>
-        <SearchCard />
-        {selectedFilters && (
-          <div className="rounded-[20px] border border-line bg-surface p-5">
-            <div className="text-sm font-semibold text-muted">{t("searchFilters")}</div>
-            <p className="mt-1 text-ink">{selectedFilters}</p>
-          </div>
-        )}
-        <MapView className="h-[360px]" />
+        <SearchCard key={`search-card-${queryString}`} />
+        <SearchResults key={`search-results-${queryString}`} />
       </main>
       <SiteFooter />
     </>

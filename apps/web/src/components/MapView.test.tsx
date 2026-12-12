@@ -1,11 +1,13 @@
 import { render, screen, waitFor } from "@testing-library/react";
+import { Marker } from "maplibre-gl";
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "../../messages/en.json";
 import { MapView } from "./MapView";
 
 const mocks = vi.hoisted(() => ({
-  clickHandler: null as null | ((event: { lngLat: { lng: number; lat: number } }) => void),
+  clickHandler: null as null | ((event?: { lngLat: { lng: number; lat: number } }) => void),
+  handlers: {} as Record<string, Array<(event?: { lngLat: { lng: number; lat: number } }) => void>>,
 }));
 
 vi.mock("maplibre-gl", () => ({
@@ -13,9 +15,20 @@ vi.mock("maplibre-gl", () => ({
     return {
       remove: vi.fn(),
       addControl: vi.fn(),
+      isStyleLoaded: vi.fn(() => true),
+      getBounds: vi.fn(() => ({
+        getSouth: () => 33.5,
+        getNorth: () => 34,
+        getWest: () => 72.5,
+        getEast: () => 73.5,
+      })),
       on: vi.fn(
-        (_event: string, handler: (event: { lngLat: { lng: number; lat: number } }) => void) => {
-          mocks.clickHandler = handler;
+        (event: string, handler: (event?: { lngLat: { lng: number; lat: number } }) => void) => {
+          mocks.handlers[event] ??= [];
+          mocks.handlers[event].push(handler);
+          if (event === "click") {
+            mocks.clickHandler = handler;
+          }
         },
       ),
     };
@@ -39,6 +52,7 @@ describe("MapView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.clickHandler = null;
+    mocks.handlers = {};
   });
 
   it("renders an interactive map region", () => {
@@ -85,6 +99,35 @@ describe("MapView", () => {
     expect(onLocationChange).toHaveBeenCalledWith({
       longitude: 73.0479,
       latitude: 33.6844,
+    });
+  });
+
+  it("renders result markers and reports bounds after map movement", async () => {
+    process.env.NEXT_PUBLIC_MAP_STYLE_URL =
+      "https://api.maptiler.com/maps/streets-v2/style.json?key=test";
+    const onBoundsChange = vi.fn();
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <MapView
+          locations={[
+            { latitude: 33.7, longitude: 73.1 },
+            { latitude: 33.8, longitude: 73.2 },
+          ]}
+          onBoundsChange={onBoundsChange}
+        />
+      </NextIntlClientProvider>,
+    );
+
+    await waitFor(() => expect(mocks.handlers.load).toHaveLength(2));
+    mocks.handlers.load?.forEach((handler) => handler());
+    expect(Marker).toHaveBeenCalledTimes(2);
+
+    mocks.handlers.moveend?.[0]?.();
+    expect(onBoundsChange).toHaveBeenCalledWith({
+      minLatitude: 33.5,
+      maxLatitude: 34,
+      minLongitude: 72.5,
+      maxLongitude: 73.5,
     });
   });
 });

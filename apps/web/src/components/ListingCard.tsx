@@ -13,6 +13,7 @@ export type Listing = {
   purpose: "sale" | "rent";
   sector?: string;
   society?: string;
+  city?: string;
   areaValue?: number;
   areaUnit?: string;
   bedrooms?: number;
@@ -106,7 +107,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
       <div className="flex flex-1 flex-col gap-1.5 p-[18px]">
         <div className="text-xl font-bold text-ink">
           PKR {price}
-          {listing.purpose === "rent" ? " / month" : ""}
+          {listing.purpose === "rent" ? ` ${t("perMonth")}` : ""}
         </div>
         <a
           href={`/properties/${listing.id}`}
@@ -114,7 +115,12 @@ export function ListingCard({ listing }: { listing: Listing }) {
         >
           {listing.title}
         </a>
-        {location && <div className="text-sm text-muted">{location}, Islamabad</div>}
+        {location && (
+          <div className="text-sm text-muted">
+            {location}
+            {listing.city ? `, ${listing.city}` : ""}
+          </div>
+        )}
         {area && <div className="text-sm text-muted">{area}</div>}
         {phone && (
           <a href={`tel:${phone}`} className="mt-1 text-sm font-semibold text-brand">

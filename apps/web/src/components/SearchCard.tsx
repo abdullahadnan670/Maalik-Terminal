@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ISLAMABAD_AREAS } from "@repo/shared/constants/areas";
 
@@ -10,12 +10,33 @@ type Tab = "buy" | "rent" | "services";
 export function SearchCard() {
   const t = useTranslations();
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>("buy");
-  const [location, setLocation] = useState("");
+  const searchParams = useSearchParams();
+  const queryString = searchParams.toString();
+  const initialParams = new URLSearchParams(queryString);
+  const initialMaxPrice = initialParams.get("maxPrice");
+  const initialMinPrice = initialParams.get("minPrice");
+  const [tab, setTab] = useState<Tab>(
+    initialParams.has("category")
+      ? "services"
+      : initialParams.get("purpose") === "rent"
+        ? "rent"
+        : "buy",
+  );
+  const [location, setLocation] = useState(
+    initialParams.get("area") ?? initialParams.get("sector") ?? "",
+  );
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [type, setType] = useState("");
-  const [budget, setBudget] = useState("");
-  const [service, setService] = useState("shifting");
+  const [type, setType] = useState(initialParams.get("type") ?? "");
+  const [budget, setBudget] = useState(
+    initialMaxPrice === "5000000"
+      ? "5000000"
+      : initialMinPrice === "5000000" && initialMaxPrice === "10000000"
+        ? "10000000"
+        : initialMinPrice === "10000000" && !initialMaxPrice
+          ? "100000000"
+          : "",
+  );
+  const [service, setService] = useState(initialParams.get("category") ?? "shifting");
 
   const matches = useMemo(
     () =>
@@ -27,22 +48,43 @@ export function SearchCard() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(queryString);
+    params.delete("cursor");
 
     if (tab === "services") {
       params.set("category", service);
-      if (location) params.set("sector", location);
+      params.delete("purpose");
+      params.delete("type");
+      if (location) params.set("area", location);
+      else params.delete("area");
+      params.delete("sector");
     } else {
+      params.delete("category");
       params.set("purpose", tab === "buy" ? "sale" : "rent");
-      if (location) params.set("sector", location);
+      if (location) params.set("area", location);
+      else params.delete("area");
+      params.delete("sector");
       if (type) params.set("type", type);
-      if (budget) params.set("maxPrice", budget);
+      else params.delete("type");
+      if (budget === "5000000") {
+        params.delete("minPrice");
+        params.set("maxPrice", "5000000");
+      } else if (budget === "10000000") {
+        params.set("minPrice", "5000000");
+        params.set("maxPrice", "10000000");
+      } else if (budget === "100000000") {
+        params.set("minPrice", "10000000");
+        params.delete("maxPrice");
+      } else {
+        params.delete("minPrice");
+        params.delete("maxPrice");
+      }
     }
     router.push(`/search?${params.toString()}`);
   }
 
   function popularSearch(area: string) {
-    router.push(`/search?purpose=sale&sector=${encodeURIComponent(area)}`);
+    router.push(`/search?purpose=sale&area=${encodeURIComponent(area)}`);
   }
 
   return (

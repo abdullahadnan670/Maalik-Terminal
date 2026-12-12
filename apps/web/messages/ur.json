@@ -211,6 +211,36 @@
     "sector": "سیکٹر",
     "search": "تلاش"
   },
+  "searchResults": {
+    "title": "پراپرٹی کے نتائج",
+    "resultCount": "{count, plural, =0 {کوئی پراپرٹی نہیں} one {# پراپرٹی} other {# پراپرٹیز}}",
+    "showFilters": "فلٹرز",
+    "hideFilters": "فلٹرز چھپائیں",
+    "applyFilters": "فلٹرز لاگو کریں",
+    "minPrice": "کم از کم قیمت (PKR)",
+    "maxPrice": "زیادہ سے زیادہ قیمت (PKR)",
+    "minBedrooms": "کم از کم بیڈ روم",
+    "minBathrooms": "کم از کم باتھ روم",
+    "furnished": "فرنیشڈ",
+    "any": "کوئی بھی",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "amenities": "سہولیات",
+    "amenitiesPlaceholder": "سہولیات کو کاما سے الگ کریں",
+    "sort": "ترتیب",
+    "newest": "تازہ ترین",
+    "lowestPrice": "کم قیمت پہلے",
+    "highestPrice": "زیادہ قیمت پہلے",
+    "loading": "پراپرٹی کے نتائج لوڈ ہو رہے ہیں",
+    "loadingMore": "مزید لوڈ ہو رہی ہیں...",
+    "loadMore": "مزید پراپرٹیز دیکھیں",
+    "loadMoreFailed": "مزید پراپرٹیز لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔",
+    "emptyTitle": "ان فلٹرز کے مطابق کوئی پراپرٹی نہیں ملی",
+    "emptyDescription": "مزید اشتہارات دیکھنے کے لیے کچھ فلٹرز تبدیل یا صاف کریں۔",
+    "loadFailed": "پراپرٹی کے نتائج لوڈ نہیں ہو سکے۔",
+    "retry": "دوبارہ کوشش کریں",
+    "servicesUnavailable": "سروسز کی تلاش اگلے مرحلے میں دستیاب ہوگی۔"
+  },
   "services": {
     "title": "نئے گھر کے لیے؟ ہم دیکھ لیں گے۔",
     "subtitle": "تصدیق شدہ پیشہ ور افراد کی خدمات حاصل کریں۔",
@@ -242,6 +272,7 @@
     "empty": "فی الحال کوئی نمایاں تصدیق شدہ پراپرٹی دستیاب نہیں۔",
     "error": "پراپرٹیز لوڈ نہیں ہو سکیں۔",
     "coverPlaceholder": "پراپرٹی کی تصویر",
+    "perMonth": "ماہانہ",
     "beds": "کمرے",
     "baths": "باتھ روم"
   },
@@ -299,7 +330,7 @@
     "sentryTestDescription": "یہ صفحہ production کے علاوہ ٹیسٹ خرابی بھیجتا ہے۔",
     "sentryTestAction": "ٹیسٹ خرابی بھیجیں",
     "searchFallbackTitle": "تلاش",
-    "searchFallbackDescription": "تلاش کے نتائج تلاش کے مرحلے میں دستیاب ہوں گے۔",
+    "searchFallbackDescription": "دستیاب جائیدادیں دیکھیں اور فلٹرز کے ذریعے نتائج کو بہتر بنائیں۔",
     "searchFilters": "منتخب فلٹرز"
   }
 }
