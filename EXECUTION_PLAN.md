@@ -6,27 +6,51 @@
 
 ## Status (update after each task)
 
-| Task                    | Status                                                                                                                                                   |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P0-01 Monorepo          | Done                                                                                                                                                     |
-| P0-02 Local environment | Done                                                                                                                                                     |
-| P0-03 API skeleton      | Done                                                                                                                                                     |
-| P0-04 Database + Prisma | Done (User and Area models, migrations, and seed script)                                                                                                 |
-| P0-05 Web skeleton      | Done                                                                                                                                                     |
-| P0-06 Maps decision     | Done                                                                                                                                                     |
-| P0-07 CI                | Done                                                                                                                                                     |
-| P0-08 Error tracking    | Partly done (integration and PII scrubbing are implemented; live DSNs are optional)                                                                      |
-| P0-09 Home screen       | Done (English/Urdu, RTL, tests passing)                                                                                                                  |
-| P1-01 Auth              | Done locally (user confirms Firebase Google account popup opens on localhost; local API session previously verified; production domain remains untested) |
-| P1-02 User profile      | Done (self-service profile, language, private avatar upload, deletion request, bilingual UI, tests passing)                                              |
-| P1-03 Agent onboarding  | Done (authenticated application flow, pending verification status, bilingual UI, tests passing)                                                          |
-| P1-04 Property CRUD     | Done (owner-scoped drafts, validation, review submission, pagination, soft deletion, tests passing)                                                      |
-| P1-05 Media upload      | Done (private presigned uploads, image validation and WebP processing, ordering, limits, tests passing)                                                  |
-| P1-06 Listing creation  | Done (bilingual autosaving form, active-area autocomplete, PostGIS map pin, review submission, tests passing)                                            |
-| P1-07 Moderation queue  | Done (role-protected review queue, transactional approve/reject with audit records, owner-visible rejection feedback, tests passing)                     |
-| P1-08 Listing details   | Done (SSR detail page, gallery, map, agent/contact actions, SEO, structured data, and sitemap; chat continues in P1-12)                                  |
-| P1-09 Search API        | Done (validated filters, stable cursor, PostGIS bounds, indexes applied; 10k-fixture p95 49 ms and EXPLAIN uses the GiST index)                          |
-| P1-10 Search UI         | Done (API-backed list/map, URL-synced filters, pagination, loading/error/empty states, bilingual; tests passing)                                         |
+| Task                     | Status                                                                                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0-01 Monorepo           | Done                                                                                                                                                     |
+| P0-02 Local environment  | Done                                                                                                                                                     |
+| P0-03 API skeleton       | Done                                                                                                                                                     |
+| P0-04 Database + Prisma  | Done (User and Area models, migrations, and seed script)                                                                                                 |
+| P0-05 Web skeleton       | Done                                                                                                                                                     |
+| P0-06 Maps decision      | Done                                                                                                                                                     |
+| P0-07 CI                 | Done                                                                                                                                                     |
+| P0-08 Error tracking     | Partly done (integration and PII scrubbing are implemented; live DSNs are optional)                                                                      |
+| P0-09 Home screen        | Done (English/Urdu, RTL, tests passing)                                                                                                                  |
+| P1-01 Auth               | Done locally (user confirms Firebase Google account popup opens on localhost; local API session previously verified; production domain remains untested) |
+| P1-02 User profile       | Done (self-service profile, language, private avatar upload, deletion request, bilingual UI, tests passing)                                              |
+| P1-03 Agent onboarding   | Done (authenticated application flow, pending verification status, bilingual UI, tests passing)                                                          |
+| P1-04 Property CRUD      | Done (owner-scoped drafts, validation, review submission, pagination, soft deletion, tests passing)                                                      |
+| P1-05 Media upload       | Done (private presigned uploads, image validation and WebP processing, ordering, limits, tests passing)                                                  |
+| P1-06 Listing creation   | Done (bilingual autosaving form, active-area autocomplete, PostGIS map pin, review submission, tests passing)                                            |
+| P1-07 Moderation queue   | Done (role-protected review queue, transactional approve/reject with audit records, owner-visible rejection feedback, tests passing)                     |
+| P1-08 Listing details    | Done (SSR detail page, gallery, map, agent/contact actions, SEO, structured data, and sitemap; chat continues in P1-12)                                  |
+| P1-09 Search API         | Done (validated filters, stable cursor, PostGIS bounds, indexes applied; 10k-fixture p95 49 ms and EXPLAIN uses the GiST index)                          |
+| P1-10 Search UI          | Done (API-backed list/map, URL-synced filters, pagination, loading/error/empty states, bilingual; tests passing)                                         |
+| P1-11 Favorites & alerts | Done (favorites API + UI, saved searches + BullMQ daily digest job via Mailpit, bilingual UI, tests passing)                                             |
+| P1-12 Inquiries & chat   | Done (per-listing conversations, participant-only access, unread counts, polling UI, rate limits, block/report, tests passing)                           |
+| P1-13 Reports & abuse    | Done (report submission, moderator/admin review & user suspension, full audit logging, listing report UI, tests passing)                                 |
+| P1-14 Admin panel        | Done (admin-only API + UI for users, listings, reports, agent verification, service categories, feature flags, audit logs, tests passing)                |
+| P1-15 Seed data & demo   | Done (idempotent Islamabad/Rawalpindi demo seed script wired to `pnpm seed`)                                                                             |
+| P1-16 Analytics          | Optional (deferred — PostHog not configured yet)                                                                                                         |
+| P2-01 Verification flow  | Done (private-bucket CNIC/doc uploads, audited 120s moderator signed URLs, Verified badge activation, email notifications, bilingual UI, tests passing)  |
+| P2-02 Duplicate/fake     | Done (perceptual image dHash, text similarity, same-contact multi-account flags surfaced in moderation queue & admin UI, tests passing)                  |
+| P2-03 Service providers  | Done (service categories API, provider onboarding, configurable verification gate, bilingual `/services` & `/providers/join` UI, tests passing)          |
+| P2-04 Service requests   | Done (service request + photo upload API, owner/matching-provider-only access, in-app + email notifications, bilingual `/services/request` UI, tests)    |
+| P2-05 Quotes & booking   | Done (quotes, quote acceptance -> booking, reschedule/cancel rules, explicit booking state machine tested, invalid transitions rejected)                 |
+| P2-06 Service chat       | Done (reused P1-12 conversations module with `serviceRequestId` support and participant enforcement + `/inbox` UI support)                               |
+| P2-07 Completion/review  | Done (one review per completed booking by booking customer, automatic provider rating average/count recalculation, unit tests passing)                   |
+| P2-08 Listing-to-service | Done ("Moving into this home?" electrician/plumber CTA on listing details with prefilled `propertyId`, `area`, and `address`)                            |
+| P3-01 Home shifting      | Done (Zod-validated shifting details in `@repo/shared` + API + bilingual request form fields)                                                            |
+| P3-02 Home renovation    | Done (Zod-validated renovation scope/budget/timeline/site-visit details in `@repo/shared` + API + UI)                                                    |
+| P3-03 Interior design    | Done (Zod-validated package/per-room & consultation details in `@repo/shared` + API + UI)                                                                |
+| P3-04 Provider dashboard | Done (`GET /providers/dashboard` with leads, quotes, bookings & response-time stats + `/providers/dashboard` UI)                                         |
+| P3-05 Service SEO pages  | Done (SSR `/services/[category]/[area]` pages with dynamic SEO metadata, JSON-LD `Service`, and sitemap entries)                                         |
+| P4-01 Notification ctr   | Done (in-app/email/push/price-drop preferences API + `/notifications` UI; live FCM push awaits user VAPID key)                                           |
+| P4-02 Price insights     | Done (`GET /insights/prices` per-marla sector aggregation, `PropertyPriceHistory`, price-drop alerts, `/insights` UI, unit tests passing)                |
+| P4-03 Admin analytics    | Done (`GET /admin/analytics` KPIs + Analytics tab in `/admin`)                                                                                           |
+| P4-04 Meilisearch        | Deferred (not needed — Postgres GiST p95 is 49 ms)                                                                                                       |
+| P4-05 to P4-07 Paid/biz  | Blocked (needs business registration, payment gateway approval, and legal review)                                                                        |
 
 ---
 
