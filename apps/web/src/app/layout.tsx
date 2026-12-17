@@ -13,16 +13,16 @@ const notoSansArabic = Noto_Sans_Arabic({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
-  title: "[YourBrand] - Property and home services in Islamabad",
+  title: "Maalik Terminal - Property and home services in Islamabad",
   description: "Verified property listings and trusted home services in Islamabad and Rawalpindi.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "[YourBrand]",
+    title: "Maalik Terminal",
   },
   openGraph: {
-    title: "[YourBrand]",
+    title: "Maalik Terminal",
     description: "Find your home and get it move-in ready.",
     type: "website",
     url: siteUrl,

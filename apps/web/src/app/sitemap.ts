@@ -11,7 +11,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "daily", priority: 1 },
     { url: `${siteUrl}/search`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${siteUrl}/services`, changeFrequency: "weekly", priority: 0.8 },
   ];
+
+  const seoCategories = ["electrician", "plumber", "shifting", "renovation", "interior-design"];
+  const seoSectors = ["f-6", "f-10", "f-11", "g-11", "g-13", "e-11", "dha", "bahria-town"];
+  for (const category of seoCategories) {
+    for (const sector of seoSectors) {
+      entries.push({
+        url: `${siteUrl}/services/${category}/${sector}`,
+        changeFrequency: "weekly",
+        priority: 0.6,
+      });
+    }
+  }
   let cursor: string | null = null;
 
   for (let pageNumber = 0; pageNumber < 1000; pageNumber += 1) {

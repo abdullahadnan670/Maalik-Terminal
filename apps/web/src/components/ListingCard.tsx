@@ -4,7 +4,9 @@ import Image from "next/image";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useOptionalAuth } from "@/components/AuthProvider";
 import { getApiUrl } from "@/lib/api-url";
+import { authenticatedFetch } from "@/lib/authenticated-fetch";
 
 export type Listing = {
   id: string;
@@ -22,12 +24,56 @@ export type Listing = {
   verified?: boolean;
 };
 
-export function ListingCard({ listing }: { listing: Listing }) {
+export function ListingCard({
+  listing,
+  initialSaved = false,
+  onSavedChange,
+}: {
+  listing: Listing;
+  initialSaved?: boolean;
+  onSavedChange?: (propertyId: string, saved: boolean) => void;
+}) {
   const t = useTranslations("listings");
-  const [saved, setSaved] = useState(false);
+  const auth = useOptionalAuth();
+  const [savedOverride, setSavedOverride] = useState<boolean | null>(null);
+  const saved = savedOverride ?? initialSaved;
+  const [savingFavorite, setSavingFavorite] = useState(false);
+  const [favoriteMessage, setFavoriteMessage] = useState<string | null>(null);
   const [phone, setPhone] = useState<string | null>(null);
   const [contactLoading, setContactLoading] = useState(false);
   const [contactFailed, setContactFailed] = useState(false);
+
+  async function toggleFavorite() {
+    if (!auth) {
+      const next = !saved;
+      setSavedOverride(next);
+      onSavedChange?.(listing.id, next);
+      return;
+    }
+
+    if (!auth.user) {
+      setFavoriteMessage(t("favoriteSignInRequired"));
+      return;
+    }
+
+    if (savingFavorite) return;
+    const next = !saved;
+    setSavingFavorite(true);
+    setFavoriteMessage(null);
+    setSavedOverride(next);
+    try {
+      const response = await authenticatedFetch(getApiUrl(`/favorites/${listing.id}`), {
+        method: next ? "POST" : "DELETE",
+      });
+      if (!response.ok) throw new Error("Favorite update failed");
+      onSavedChange?.(listing.id, next);
+    } catch {
+      setSavedOverride(!next);
+      setFavoriteMessage(t("favoriteFailed"));
+    } finally {
+      setSavingFavorite(false);
+    }
+  }
   const location = listing.sector || listing.society || "";
   const price = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(
     listing.pricePkr,
@@ -87,7 +133,8 @@ export function ListingCard({ listing }: { listing: Listing }) {
           className={`absolute end-2 top-2 flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink ${saved ? "text-brand" : ""}`}
           aria-label={saved ? t("unsave") : t("save")}
           aria-pressed={saved}
-          onClick={() => setSaved((value) => !value)}
+          disabled={savingFavorite}
+          onClick={() => void toggleFavorite()}
         >
           <svg
             width="20"
@@ -127,6 +174,11 @@ export function ListingCard({ listing }: { listing: Listing }) {
             {phone}
           </a>
         )}
+        {favoriteMessage && (
+          <p className="text-sm text-red-700" role="alert">
+            {favoriteMessage}
+          </p>
+        )}
         {contactFailed && (
           <p className="text-sm text-red-700" role="alert">
             {t("contactFailed")}
@@ -134,8 +186,8 @@ export function ListingCard({ listing }: { listing: Listing }) {
         )}
         <div className="mt-2 flex gap-2">
           <Link
-            href={`/sign-in?returnTo=${encodeURIComponent(`/properties/${listing.id}`)}`}
-            className="min-h-11 flex-1 rounded-xl bg-brand text-[15px] font-semibold text-white hover:bg-brand-dark"
+            href={`/inbox?propertyId=${listing.id}`}
+            className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-brand text-[15px] font-semibold text-white hover:bg-brand-dark"
           >
             {t("message")}
           </Link>

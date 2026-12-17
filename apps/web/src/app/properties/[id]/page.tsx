@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getApiUrl } from "@/lib/api-url";
 import { ContactReveal } from "./contact-reveal";
+import { ReportButton } from "./report-button";
 
 type PropertyDetail = {
   id: string;
@@ -152,7 +153,6 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
   const url = `${siteUrl}/properties/${property.id}`;
   const structuredData = JSON.stringify(getStructuredData(property, url)).replace(/</g, "\\u003c");
   const location = getLocation(property);
-  const messageReturnTo = encodeURIComponent(`/properties/${property.id}`);
 
   return (
     <>
@@ -316,13 +316,32 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
             <div className="mt-5 grid gap-2">
               <Link
                 className="flex min-h-12 items-center justify-center rounded-xl bg-brand px-4 text-center font-semibold text-white hover:bg-brand-dark"
-                href={`/sign-in?returnTo=${messageReturnTo}`}
+                href={`/inbox?propertyId=${property.id}`}
               >
                 {t("message")}
               </Link>
               <ContactReveal propertyId={property.id} />
             </div>
             <p className="mt-3 text-xs leading-5 text-muted">{t("contactHint")}</p>
+            <div className="mt-5 rounded-xl border border-line bg-surface p-4">
+              <h3 className="text-sm font-semibold text-ink">{t("needServicesTitle")}</h3>
+              <p className="mt-1 text-xs text-muted">{t("needServicesDescription")}</p>
+              <div className="mt-3 flex flex-col gap-2">
+                <Link
+                  className="flex min-h-10 items-center justify-center rounded-lg border border-line bg-white px-3 text-xs font-semibold text-ink hover:border-brand hover:text-brand"
+                  href={`/services/request?category=electrician&propertyId=${property.id}${property.area ? `&area=${encodeURIComponent(property.area.name)}&address=${encodeURIComponent(`${property.area.name}, ${property.area.city}`)}` : ""}`}
+                >
+                  {t("bookElectrician")}
+                </Link>
+                <Link
+                  className="flex min-h-10 items-center justify-center rounded-lg border border-line bg-white px-3 text-xs font-semibold text-ink hover:border-brand hover:text-brand"
+                  href={`/services/request?category=plumber&propertyId=${property.id}${property.area ? `&area=${encodeURIComponent(property.area.name)}&address=${encodeURIComponent(`${property.area.name}, ${property.area.city}`)}` : ""}`}
+                >
+                  {t("bookPlumber")}
+                </Link>
+              </div>
+            </div>
+            <ReportButton propertyId={property.id} />
           </aside>
         </div>
       </main>
