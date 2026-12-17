@@ -2,8 +2,11 @@
   "name": "@repo/shared",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "exports": {
-    "./constants/areas": "./constants/areas.ts"
+    "./constants/areas": "./constants/areas.ts",
+    "./schemas/service-details": "./schemas/service-details.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }

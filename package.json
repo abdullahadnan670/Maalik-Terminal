@@ -7,6 +7,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "build": "turbo run build",
+    "seed": "pnpm --filter api prisma:seed",
     "format": "prettier --write \"**/*.{ts,tsx,mjs,cjs,json,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,mjs,cjs,json,md,yml,yaml}\"",
     "prepare": "husky"
