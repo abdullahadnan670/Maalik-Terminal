@@ -11,6 +11,7 @@ import {
   PROPERTY_MEDIA_QUEUE,
 } from './property-media.constants';
 import type { PropertyMediaJob } from './property-media.constants';
+import { computeImageDHash } from './listing-fraud.service';
 
 const maxImagePixels = 40_000_000;
 const maxImageDimension = 2048;
@@ -149,6 +150,7 @@ export class PropertyMediaProcessor extends WorkerHost {
       return;
     }
 
+    const imageHash = await computeImageDHash(output);
     const storageKey = `properties/${propertyId}/media/${mediaId}.webp`;
     await this.storage.putPrivateObject(storageKey, output, 'image/webp');
     const updated = await this.prisma.propertyMedia.updateMany({
@@ -158,6 +160,7 @@ export class PropertyMediaProcessor extends WorkerHost {
         storageKey,
         width,
         height,
+        imageHash,
       },
     });
     if (updated.count !== 1) {

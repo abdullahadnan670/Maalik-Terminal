@@ -12,7 +12,10 @@ import { StructuredLogger } from './logging/structured.logger';
 import { initSentry } from './observability/sentry';
 
 export async function createApplication() {
-  dotenv.config({ path: '../../.env', override: false });
+  dotenv.config({
+    path: '../../.env',
+    override: process.env.NODE_ENV !== 'test',
+  });
   initSentry(
     process.env.SENTRY_DSN,
     process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV ?? 'development',

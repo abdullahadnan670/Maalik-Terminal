@@ -25,6 +25,16 @@ const moderationPropertySelect = {
   moderationReason: true,
   createdAt: true,
   area: { select: { name: true, city: true } },
+  flags: {
+    where: { resolvedAt: null },
+    select: {
+      id: true,
+      type: true,
+      score: true,
+      details: true,
+      relatedPropertyId: true,
+    },
+  },
 } as const;
 
 @Injectable()
@@ -108,6 +118,11 @@ export class ModerationService {
           'Property is no longer waiting for moderation',
         );
       }
+
+      await transaction.listingFlag.updateMany({
+        where: { propertyId, resolvedAt: null },
+        data: { resolvedAt: new Date() },
+      });
 
       await transaction.auditLog.create({
         data: {

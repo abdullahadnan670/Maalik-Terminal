@@ -3,10 +3,12 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { PropertyStatus } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CreatePropertyDto } from './create-property.dto';
+import { ListingFraudService } from './listing-fraud.service';
 import { ListPropertiesQueryDto } from './list-properties-query.dto';
 import { UpdatePropertyDto } from './update-property.dto';
 
@@ -40,7 +42,10 @@ const propertySelect = {
 
 @Injectable()
 export class PropertiesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly listingFraud?: ListingFraudService,
+  ) {}
 
   async create(ownerUserId: string, dto: CreatePropertyDto) {
     const { latitude, longitude, ...propertyData } = dto;
@@ -224,6 +229,9 @@ export class PropertiesService {
       throw new ConflictException(
         'Property status changed; reload and try again',
       );
+    }
+    if (this.listingFraud) {
+      await this.listingFraud.scanProperty(id);
     }
     return this.getMine(ownerUserId, id);
   }

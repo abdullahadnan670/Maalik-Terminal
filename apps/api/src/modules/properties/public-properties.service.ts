@@ -112,7 +112,7 @@ export class PublicPropertiesService {
     };
   }
 
-  async searchPublished(query: SearchPropertiesQueryDto) {
+  async searchPublished(query: SearchPropertiesQueryDto, createdAfter?: Date) {
     validateSearchQuery(query);
     const take = query.limit ?? 20;
     const whereParts: Prisma.Sql[] = [
@@ -161,6 +161,9 @@ export class PublicPropertiesService {
     }
     if (query.amenities?.length) {
       whereParts.push(Prisma.sql`p."amenities" @> ${query.amenities}::text[]`);
+    }
+    if (createdAfter) {
+      whereParts.push(Prisma.sql`p."createdAt" > ${createdAfter}`);
     }
     if (
       query.minLatitude !== undefined &&

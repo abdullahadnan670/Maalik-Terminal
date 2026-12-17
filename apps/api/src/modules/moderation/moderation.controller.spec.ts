@@ -52,6 +52,9 @@ describe('ModerationController', () => {
     auditLog: {
       create: jest.fn<Promise<unknown>, [Prisma.AuditLogCreateArgs]>(),
     },
+    listingFlag: {
+      updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+    },
     $transaction: jest.fn(),
   };
 

@@ -8,6 +8,7 @@ import { PropertyMediaProcessor } from './property-media.processor';
 import { PropertyMediaService } from './property-media.service';
 import { PROPERTY_MEDIA_QUEUE } from './property-media.constants';
 import { PropertiesService } from './properties.service';
+import { ListingFraudService } from './listing-fraud.service';
 import { PublicPropertiesController } from './public-properties.controller';
 import { PublicPropertiesService } from './public-properties.service';
 
@@ -24,9 +25,11 @@ import { PublicPropertiesService } from './public-properties.service';
   ],
   providers: [
     PropertiesService,
+    ListingFraudService,
     PropertyMediaService,
     PropertyMediaProcessor,
     PublicPropertiesService,
   ],
+  exports: [PublicPropertiesService],
 })
 export class PropertiesModule {}

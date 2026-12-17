@@ -57,14 +57,17 @@ export class S3StorageService implements OnModuleDestroy {
     );
   }
 
-  async getPrivateObjectUrl(key: string): Promise<string> {
+  async getPrivateObjectUrl(
+    key: string,
+    expiresInSeconds = 900,
+  ): Promise<string> {
     const configuration = this.getStorageConfiguration();
     const { client, publicClient, bucket } = configuration;
     await this.ensureBucket(client, bucket);
     return getSignedUrl(
       publicClient,
       new GetObjectCommand({ Bucket: bucket, Key: key }),
-      { expiresIn: 900 },
+      { expiresIn: expiresInSeconds },
     );
   }
 

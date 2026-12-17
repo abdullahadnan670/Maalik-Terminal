@@ -16,6 +16,16 @@ import { AgentsModule } from './modules/agents/agents.module';
 import { PropertiesModule } from './modules/properties/properties.module';
 import { AreasModule } from './modules/areas/areas.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
+import { FavoritesModule } from './modules/favorites/favorites.module';
+import { SavedSearchesModule } from './modules/saved-searches/saved-searches.module';
+import { ConversationsModule } from './modules/conversations/conversations.module';
+import { ReportsModule } from './modules/reports/reports.module';
+import { AdminModule } from './modules/admin/admin.module';
+import { VerificationModule } from './modules/verification/verification.module';
+import { ProvidersModule } from './modules/providers/providers.module';
+import { ServiceRequestsModule } from './modules/service-requests/service-requests.module';
+import { BookingsModule } from './modules/bookings/bookings.module';
+import { InsightsModule } from './modules/insights/insights.module';
 
 @Module({
   imports: [
@@ -49,6 +59,16 @@ import { ModerationModule } from './modules/moderation/moderation.module';
     PropertiesModule,
     AreasModule,
     ModerationModule,
+    FavoritesModule,
+    SavedSearchesModule,
+    ConversationsModule,
+    ReportsModule,
+    AdminModule,
+    VerificationModule,
+    ProvidersModule,
+    ServiceRequestsModule,
+    BookingsModule,
+    InsightsModule,
   ],
   controllers: [AppController, HealthController, DiagnosticsController],
   providers: [

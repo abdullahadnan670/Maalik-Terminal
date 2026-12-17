@@ -81,6 +81,21 @@ export class EnvironmentVariables {
   @IsOptional()
   @IsString()
   S3_BUCKET_PRIVATE?: string;
+
+  @IsString()
+  MAILPIT_SMTP_HOST = 'localhost';
+
+  @IsInt()
+  @Min(1)
+  @Type(() => Number)
+  MAILPIT_SMTP_PORT = 1025;
+
+  @IsString()
+  MAILPIT_SMTP_FROM = 'noreply@localhost';
+
+  @IsOptional()
+  @IsUrl({ protocols: ['http', 'https'], require_tld: false })
+  NEXT_PUBLIC_SITE_URL?: string;
 }
 
 export function validateEnvironment(
